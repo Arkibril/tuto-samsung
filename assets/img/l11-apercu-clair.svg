@@ -1,0 +1,26 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="90" height="176" viewBox="0 0 90 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Aper&#195;&#167;u Clair">
+<rect width="90" height="176" rx="10" fill="#E9E8ED"/>
+<rect id="Recherche" x="8" y="10" width="56" height="17" rx="8.5" fill="white"/>
+<circle id="Profil" cx="75.5" cy="18.5" r="6.5" fill="#C3C3C8"/>
+<rect id="Carte" x="8" y="34" width="74" height="31" rx="6" fill="white"/>
+<circle id="Point" cx="17" cy="43" r="4" fill="#3E82F7"/>
+<rect id="Ligne" x="25" y="41" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<circle id="Point_2" cx="17" cy="56" r="4" fill="#3E82F7"/>
+<rect id="Ligne_2" x="25" y="54" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<rect id="Carte_2" x="8" y="69" width="74" height="58" rx="6" fill="white"/>
+<circle id="Point_3" cx="17" cy="78" r="4" fill="#5AB0E6"/>
+<rect id="Ligne_3" x="25" y="76" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<circle id="Point_4" cx="17" cy="91" r="4" fill="#7B5CF5"/>
+<rect id="Ligne_4" x="25" y="89" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<circle id="Point_5" cx="17" cy="104" r="4" fill="#7B5CF5"/>
+<rect id="Ligne_5" x="25" y="102" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<circle id="Point_6" cx="17" cy="117" r="4" fill="#F05A24"/>
+<rect id="Ligne_6" x="25" y="115" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<rect id="Carte_3" x="8" y="131" width="74" height="36" rx="6" fill="white"/>
+<circle id="Point_7" cx="17" cy="140" r="4" fill="#A3D32B"/>
+<rect id="Ligne_7" x="25" y="138" width="40" height="4" rx="2" fill="#DCDCE0"/>
+<circle id="Point_8" cx="17" cy="153" r="4" fill="#5CC35A"/>
+<rect id="Ligne_8" x="25" y="151" width="40" height="4" rx="2" fill="#DCDCE0"/>
+</g>
+</svg>

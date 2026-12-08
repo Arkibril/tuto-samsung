@@ -1,0 +1,303 @@
+/* Écrans de l'application d'apprentissage : accueil (Onboarding 1 à 6) et fin de leçon (« Bravo ! »)
+   Figma : Onboarding 268:13824 … 268:14120, Fin 268:15035 / 268:18907 */
+
+/* Titres Figma « Titre 3 » : PubliFluor Droite Ouverte. Police installée sur le Mac (pas dans le projet) ;
+   ailleurs, le titre retombe sur Luciole. */
+@font-face {
+  font-family: "C2P PubliFluor Droite Ouverte";
+  src: local("PubliFluor Droite Ouverte"), local("PubliFluorDroiteOuverte"), local("PubliFluor-DroiteOuverte");
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ================= Onboarding ================= */
+.scr-onboarding {
+  background: #f8f5f2;
+  color: #1e1715;
+  font-family: var(--font-tuto);
+}
+.scr-onboarding button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+/* Barre de l'app : Retour / Passer */
+.scr-onboarding .ob-back {
+  position: absolute;
+  left: 12px;
+  top: 40px;
+  width: 125px;
+  height: 48px;
+  color: #1e1715;
+}
+.scr-onboarding .ob-back img { position: absolute; left: 12.425px; top: 16.425px; width: 16px; height: 16px; }
+.scr-onboarding .ob-back span {
+  position: absolute;
+  left: 40px;
+  top: 10px;
+  font: 700 20px/28px var(--font-tuto);
+  white-space: nowrap;
+}
+.scr-onboarding .ob-skip {
+  position: absolute;
+  left: 307px;
+  top: 40px;
+  width: 93px;
+  height: 48px;
+  padding: 8px 12px;
+  font: 700 20px/32px var(--font-tuto);
+  color: #5a4f4a;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-position: from-font;
+  white-space: nowrap;
+}
+
+/* Progression : Étape n sur 6 + 6 barres */
+.scr-onboarding .ob-progress { position: absolute; left: 24px; top: 104px; }
+.scr-onboarding .ob-step { font: 700 16px/24px var(--font-tuto); color: #5a4f4a; }
+.scr-onboarding .ob-bars { display: flex; gap: 8px; margin-top: 8px; }
+.scr-onboarding .ob-bar { width: 54px; height: 8px; border-radius: 4px; background: #fec7b8; }
+.scr-onboarding .ob-bar.on { background: #a6492f; }
+
+/* Contenu */
+.scr-onboarding .ob-content {
+  position: absolute;
+  left: 24px;
+  top: 160px;
+  width: 364px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden; /* comme Figma (Contenu en « clip content ») : les ombres des cartes sont coupées au bord */
+}
+.scr-onboarding .ob-c2 { gap: 12px; }
+.scr-onboarding .ob-c3,
+.scr-onboarding .ob-c4 { gap: 24px; }
+.scr-onboarding .ob-head { display: flex; flex-direction: column; gap: 8px; }
+.scr-onboarding .ob-title {
+  font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  letter-spacing: -0.64px;
+  text-transform: uppercase;
+  color: #1e1715;
+}
+.scr-onboarding .ob-body { font: 400 20px/32px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-body.ob-strong { font-weight: 700; color: #5a4f4a; }
+.scr-onboarding .ob-illus { width: 364px; height: 280px; border-radius: 24px; flex-shrink: 0; }
+
+/* Cartes (étapes 2 et 4) */
+.scr-onboarding .ob-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 2px 12px rgba(166, 77, 46, 0.12);
+  overflow: hidden;
+}
+.scr-onboarding .ob-card-txt { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; }
+.scr-onboarding .ob-card-title { font: 700 20px/28px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-card-body { font: 400 20px/32px var(--font-tuto); color: #5a4f4a; }
+.scr-onboarding .ob-atout { gap: 12px; padding: 10px 16px 10px 10px; }
+.scr-onboarding .ob-atout .ob-card-txt { gap: 2px; }
+.scr-onboarding .ob-atout-img { width: 56px; height: 56px; flex-shrink: 0; }
+.scr-onboarding .ob-repere { gap: 16px; padding: 12px 16px 12px 12px; }
+.scr-onboarding .ob-repere .ob-card-txt { gap: 4px; }
+.scr-onboarding .ob-repere-vis {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: #fff1ed;
+  overflow: hidden;
+}
+.scr-onboarding .ob-vis-doigt { position: absolute; left: 8px; top: 8px; width: 72px; height: 72px; }
+.scr-onboarding .ob-vis-main { position: absolute; left: 14.88px; top: 7.16px; width: 74.2019px; height: 81.1458px; }
+.scr-onboarding .ob-bulle-fond,
+.scr-onboarding .ob-bulle-l1,
+.scr-onboarding .ob-bulle-l2,
+.scr-onboarding .ob-bulle-l3 { position: absolute; left: 20px; }
+.scr-onboarding .ob-bulle-fond { left: 12px; top: 18px; width: 64px; height: 52px; border-radius: 10px; background: #fff; }
+.scr-onboarding .ob-bulle-l1 { top: 28px; width: 36px; height: 6px; border-radius: 3px; background: #fd4d1b; }
+.scr-onboarding .ob-bulle-l2 { top: 40px; width: 48px; height: 5px; border-radius: 2.5px; background: #1e1715; }
+.scr-onboarding .ob-bulle-l3 { top: 50px; width: 40px; height: 5px; border-radius: 2.5px; background: #1e1715; }
+
+/* Liste des 9 leçons (étape 3) */
+.scr-onboarding .ob-lessons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.scr-onboarding .ob-lessons li { display: flex; align-items: center; gap: 12px; }
+.scr-onboarding .ob-num { position: relative; width: 28px; height: 28px; flex-shrink: 0; }
+.scr-onboarding .ob-num img { position: absolute; left: 0; top: 0; width: 28px; height: 28px; }
+.scr-onboarding .ob-num span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 15px/1 "Roboto", var(--font-ui);
+  color: #fff;
+}
+.scr-onboarding .ob-lesson { flex: 1 0 0; min-width: 0; font: 400 20px/32px var(--font-tuto); color: #1e1715; }
+
+/* Étape 5 : taille du texte + lecture à voix haute */
+.scr-onboarding .ob-label { font: 700 20px/28px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-choices { display: flex; flex-direction: column; gap: 16px; }
+.scr-onboarding .ob-opt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 364px;
+  height: 64px;
+  padding: 0 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 12px rgba(166, 77, 46, 0.12);
+  color: #1e1715;
+  overflow: hidden;
+}
+.scr-onboarding .ob-opt.on { border: 3px solid #a6492f; }
+.scr-onboarding .ob-opt img { width: 28px; height: 28px; flex-shrink: 0; }
+.scr-onboarding .ob-opt span { white-space: nowrap; }
+.scr-onboarding .ob-opt-normal span { font: 400 16px/24px var(--font-tuto); }
+.scr-onboarding .ob-opt-grand span { font: 700 20px/32px var(--font-tuto); }
+.scr-onboarding .ob-opt-tres-grand span { font: 700 24px/32px var(--font-tuto); }
+.scr-onboarding .ob-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #fbede7;
+}
+.scr-onboarding .ob-preview-cap { font: 400 16px/24px var(--font-tuto); color: #5a4f4a; }
+.scr-onboarding .ob-preview-txt { font: 700 20px/32px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-preview-normal .ob-preview-txt { font-size: 16px; line-height: 24px; }
+.scr-onboarding .ob-preview-tres-grand .ob-preview-txt { font-size: 24px; line-height: 32px; }
+
+.scr-onboarding .ob-voice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 364px;
+  height: 72px;
+  padding: 0 16px 0 20px;
+  border-radius: 16px;
+  background: #fff;
+  color: #1e1715;
+}
+.scr-onboarding .ob-voice-ico { width: 21px; height: 20px; margin: 4.2px 3.5px 3.8px; flex-shrink: 0; }
+.scr-onboarding .ob-voice-txt { font: 700 20px/32px var(--font-tuto); white-space: nowrap; }
+.scr-onboarding .ob-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  margin-left: auto;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  background: #a6492f;
+  flex-shrink: 0;
+}
+.scr-onboarding .ob-switch-txt { font: 700 16px/24px var(--font-tuto); color: #fff; white-space: nowrap; }
+.scr-onboarding .ob-knob { display: block; width: 28px; height: 28px; flex-shrink: 0; }
+/* État « Non » : absent de la maquette, déduit du bouton radio non coché (contour #5a4f4a) */
+.scr-onboarding .ob-switch.off {
+  flex-direction: row-reverse;
+  padding: 0 12px 0 6px;
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #5a4f4a;
+}
+.scr-onboarding .ob-switch.off .ob-switch-txt { color: #5a4f4a; }
+.scr-onboarding .ob-switch.off .ob-knob { border-radius: 50%; background: #5a4f4a; }
+
+/* Bouton principal */
+.scr-onboarding .ob-main {
+  position: absolute;
+  left: 24px;
+  top: 781px;
+  width: 364px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 32px;
+  background: #a6492f;
+  color: #fff;
+  font: 700 20px/28px var(--font-tuto);
+  white-space: nowrap;
+}
+
+/* ================= Fin de leçon « Bravo ! » ================= */
+.scr-fin {
+  background: linear-gradient(114.19deg, #f8f5f2 0%, #fae8e4 71.429%);
+  color: #190803;
+  font-family: var(--font-tuto);
+}
+.scr-fin .fin-bandeau {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 412px;
+  height: 400px;
+  border-radius: 0 0 32px 32px;
+  background: linear-gradient(135.8466740238615deg, #fff1ed 0%, #fd744e 71.429%);
+}
+.scr-fin .fin-content {
+  position: absolute;
+  left: 24px;
+  top: 160px;
+  width: 364px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.scr-fin .fin-illus {
+  display: block;
+  width: 364px;
+  height: 280px;
+  border-radius: 24px;
+  object-fit: cover;
+}
+.scr-fin .fin-title {
+  font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  letter-spacing: -0.64px;
+  text-transform: uppercase;
+  color: #a6492f;
+}
+.scr-fin .fin-body { font: 400 20px/32px var(--font-tuto); color: #190803; }
+.scr-fin .fin-body.fin-strong { font-weight: 700; color: #5a4f4a; }
+.scr-fin .fin-btn {
+  position: absolute;
+  left: 24px;
+  width: 364px;
+  height: 64px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  font: 700 20px/28px var(--font-tuto);
+  white-space: pre;
+}
+/* Le glyphe ↺ (absent de Luciole) est le tracé exporté de Figma ; positions en px depuis le bord du bouton
+   (box-shadow inset pour la bordure, afin de ne pas décaler les enfants absolus) */
+.scr-fin .fin-restart {
+  top: 701px;
+  box-shadow: inset 0 0 0 2.5px #a6492f;
+  background: #f8f5f2;
+  color: #a6492f;
+}
+.scr-fin .fin-restart-ico { position: absolute; left: 46.7px; top: 22.18px; width: 19px; height: 19px; }
+.scr-fin .fin-restart-txt { position: absolute; left: 83.3px; top: 18px; }
+.scr-fin .fin-next { top: 781px; background: #a6492f; color: #fff; }
+.scr-fin .fin-next-txt { position: absolute; left: 84px; top: 18px; }
+.scr-fin .fin-next-txt.fin-next-solo { left: 0; width: 364px; text-align: center; }
+.scr-fin .fin-next-arrow { position: absolute; left: 256px; top: 19px; width: 26px; height: 26px; }

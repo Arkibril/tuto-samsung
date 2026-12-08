@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="125.401" height="109.953" viewBox="0 0 125.401 109.953" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Main &#226;&#128;&#147; geste" filter="url(#filter0_d_0_15)">
+<path id="Vector" d="M25.3468 27.3109C19.7093 28.8234 13.9069 25.4684 12.3944 19.8309C10.8819 14.1934 14.2369 8.4184 19.8744 6.9059C25.5119 5.3659 31.2867 8.72088 32.7992 14.3584C34.3117 19.9959 30.9843 25.7984 25.3468 27.3109Z" fill="white" stroke-width="2.0625" stroke="#13120D"/>
+<path id="Vector_2" d="M86.1469 92.8981C86.1469 92.8981 82.2419 86.7656 77.1269 86.6281C72.0119 86.4906 50.1769 79.5606 40.6894 74.3081C32.0544 69.5231 30.0194 69.2481 31.4494 64.8481C32.3019 62.2081 32.632 48.7882 37.032 48.4582C41.4045 48.1282 43.1919 59.7606 43.1919 59.7606C43.1919 59.7606 42.2021 52.3356 37.8296 46.9456C33.4571 41.5281 18.3869 19.4181 19.0744 16.6956C19.7619 14.0006 22.2644 10.9207 24.6019 12.9557C26.9669 14.9632 47.2894 37.8431 47.2894 37.8431C47.2894 37.8431 38.9569 23.1582 42.4494 21.7282C45.9419 20.3257 58.8121 29.5656 58.8121 29.5656C58.8121 29.5656 53.0368 26.4031 57.1343 24.8631C61.2593 23.3231 66.4293 26.6231 71.2143 28.1081C75.9993 29.6206 86.3393 34.8456 88.7593 40.0431C91.1793 45.2406 91.537 53.8481 101.355 58.0556C111.172 62.2631 113.977 63.5281 113.977 63.5281" fill="white" stroke-width="2.0625" stroke="#13120D"/>
+</g>
+<defs>
+<filter id="filter0_d_0_15" x="0" y="1.19209e-07" width="125.401" height="109.953" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.5"/>
+<feGaussianBlur stdDeviation="5.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_15"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_15" result="shape"/>
+</filter>
+</defs>
+</svg>

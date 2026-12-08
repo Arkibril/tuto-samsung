@@ -1,0 +1,96 @@
+/* Leçon 8 « Les appels » : appli Téléphone (Récents .scr-l8-tel, Clavier .scr-l8-clavier,
+   Contacts .scr-l8-contacts), appel en cours (.scr-l8-appel), appel terminé (.scr-l8-termine),
+   appel entrant (.scr-l8-entrant). Positions Figma en px, repère 412 × 917.
+   Couleurs Figma : texte principal #1e1715, secondaire #5a4f4a, gris #78706a, surfaces #f1f1f3 / #eaeaea. */
+
+.scr-l8 :is(p, img, span, div) { position: absolute; }
+.scr-l8 p { margin: 0; white-space: nowrap; }
+.scr-l8 { color: #1e1715; }
+
+/* ---------- Outils du haut (loupe, menu ⋮, pastille) et barre d'onglets : Récents et Clavier ---------- */
+.scr-l8 .tl-loupe { width: 15px; height: 15px; }
+.scr-l8 .tl-manche { height: 2px; border-radius: 1px; background: #1e1715; transform: rotate(45deg); }
+.scr-l8 .tl-plus { left: 372px; width: 4px; height: 4px; }
+.scr-l8 .tl-pastille { width: 6px; height: 6px; }
+.scr-l8 .tl-tabs { left: 82px; top: 780px; width: 248px; height: 64px; border-radius: 32px; background: #f1f1f3; }
+.scr-l8 .tl-tab-on { top: 786px; width: 80px; height: 52px; border-radius: 26px; background: #e2e2e6; }
+.scr-l8 .tl-tab-ico { top: 790px; width: 24px; height: 24px; }
+.scr-l8 .tl-tab-txt { top: 818px; width: 80px; text-align: center; font: 400 12px/15px var(--font-ui); }
+.scr-l8 .tl-tab-txt.on { font-weight: 600; }
+
+/* ---------- Récents ---------- */
+.scr-l8-tel { background: #fff; }
+.scr-l8 .tl-titre { left: 0; top: 116px; width: 412px; text-align: center; font: 600 32px/39px var(--font-ui); }
+.scr-l8 .tl-filtre { height: 2px; border-radius: 1px; background: #1e1715; }
+.scr-l8 .tl-jour { left: 30px; font: 500 14px/17px var(--font-ui); color: #78706a; }
+.scr-l8 .tl-carte { left: 12px; width: 388px; border-radius: 26px; background: #f1f1f3; }
+.scr-l8 .tl-fleche { left: 30px; font: 700 18px/22px var(--font-ui); }
+.scr-l8 .tl-fleche.rouge { color: #e5484d; }
+.scr-l8 .tl-fleche.vert { color: #3dbe6e; }
+.scr-l8 .tl-nom { left: 64px; font: 400 18px/22px var(--font-ui); }
+.scr-l8 .tl-heure { left: 300px; width: 80px; text-align: right; font: 500 13px/16px var(--font-ui); color: #78706a; }
+.scr-l8 .tl-heure.rouge { color: #e5484d; }
+.scr-l8 .tl-rappel { left: 314px; width: 24px; height: 24px; }
+.scr-l8 .tl-sim { left: 366px; width: 14px; height: 12px; border-radius: 3px; background: #5b7fd6; }
+.scr-l8 .tl-sep { left: 64px; width: 320px; height: 1px; background: #eaeaea; }
+.scr-l8 .tl-degrade { left: 0; top: 760px; width: 412px; height: 110px; background: linear-gradient(rgba(255, 255, 255, 0), #fff 45%); }
+
+/* ---------- Clavier ---------- */
+.scr-l8-clavier { background: #fff; }
+.scr-l8 .kp-numero { left: 0; top: 228px; width: 412px; text-align: center; font: 400 36px/44px var(--font-ui); }
+.scr-l8 .kp-effacer { left: 356px; top: 236px; width: 28px; height: 28px; }
+/* Touche = « Zone touche » Figma (104 × 76) ; l'effet appuyé est un fond gris arrondi */
+.scr-l8 .kp-key { width: 104px; height: 76px; border-radius: 38px; transition: background-color 0.15s; }
+.scr-l8 .kp-key.pressed { background: rgba(30, 23, 21, 0.1); transition-duration: 0.05s; }
+.scr-l8 .kp-num { left: 2px; top: 12px; width: 100px; text-align: center; font: 400 34px/41px var(--font-ui); }
+.scr-l8 .kp-sub { left: 2px; top: 54px; width: 100px; text-align: center; font: 400 13px/16px var(--font-ui); color: #78706a; }
+.scr-l8 .kp-appeler { left: 170px; top: 654px; width: 72px; height: 72px; }
+.scr-l8 .kp-combine { left: 188px; top: 672px; width: 36px; height: 36px; }
+
+/* ---------- Appel en cours / terminé ---------- */
+.scr-l8-appel { background: linear-gradient(180deg, #fff 0%, #f6f4f9 30%, #eeeaf3 62%, #e4dfec 100%); }
+.scr-l8-termine { background: #fff; }
+.scr-l8 .ap-etat { left: 0; top: 58px; width: 412px; text-align: center; font: 400 18px/22px var(--font-ui); }
+.scr-l8 .ap-etat.rouge { color: #e5484d; }
+.scr-l8 .ap-nom { left: 0; top: 96px; width: 412px; text-align: center; font: 600 38px/46px var(--font-ui); }
+.scr-l8 .ap-numero { left: 0; top: 148px; width: 412px; text-align: center; white-space: pre; font: 400 16px/19px var(--font-ui); }
+.scr-l8 .ap-btn { width: 70px; height: 70px; }
+.scr-l8 .ap-ico { width: 28px; height: 28px; }
+.scr-l8 .ap-label { width: 120px; text-align: center; font: 400 13px/16px var(--font-ui); }
+.scr-l8 .ap-label.on { font-weight: 600; }
+.scr-l8 .ap-raccrocher { left: 170px; top: 733px; width: 72px; height: 72px; }
+.scr-l8 .ap-combine { left: 188px; top: 751px; width: 36px; height: 36px; }
+
+.scr-l8 .tm-tete { left: 199px; top: 501px; width: 14px; height: 14px; }
+.scr-l8 .tm-corps { left: 195px; top: 518px; width: 22px; height: 12px; box-sizing: border-box; border: 2px solid #1e1715; border-radius: 11px 11px 2px 2px; }
+.scr-l8 .tm-afficher { left: 0; top: 542px; width: 412px; text-align: center; font: 400 15px/18px var(--font-ui); }
+.scr-l8 .tm-btn { top: 620px; width: 60px; height: 60px; }
+.scr-l8 .tm-combine { left: 71px; top: 632px; width: 36px; height: 36px; }
+.scr-l8 .tm-bulle { left: 194px; top: 641px; width: 24px; height: 17px; border-radius: 8px; background: #1e1715; }
+.scr-l8 .tm-camera { left: 309px; top: 643px; width: 18px; height: 14px; border-radius: 3px; background: #ffc21a; }
+.scr-l8 .tm-objectif { left: 328px; top: 645px; width: 7px; height: 10px; border-radius: 2px; background: #ff8fa3; }
+
+/* ---------- Appel entrant ---------- */
+.scr-l8-entrant { background: #f1f1f3; }
+.scr-l8 .in-titre { left: 158px; top: 90px; font: 400 16px/19px var(--font-ui); color: #5a4f4a; }
+.scr-l8 .in-photo { left: 146px; top: 140px; width: 120px; height: 120px; }
+.scr-l8 .in-photo img { left: 0; top: 0; width: 120px; height: 120px; }
+.scr-l8 .in-photo span { left: 39px; top: 34px; white-space: nowrap; font: 500 48px/58px var(--font-ui); }
+.scr-l8 .in-nom { left: 115px; top: 290px; font: 500 30px/36px var(--font-ui); }
+.scr-l8 .in-numero { left: 122.5px; top: 334px; font: 400 16px/19px var(--font-ui); color: #5a4f4a; }
+/* Rond que l'on fait glisser vers le haut (le moteur le déplace avec transform) */
+.scr-l8 .in-rond { top: 720px; width: 80px; height: 80px; will-change: transform; }
+.scr-l8 .in-btn { left: 0; top: 0; width: 80px; height: 80px; }
+.scr-l8 .in-combine { left: 22px; top: 22px; width: 36px; height: 36px; }
+.scr-l8 .in-label { top: 810px; font: 400 16px/19px var(--font-ui); }
+
+/* ---------- Contacts (barre d'onglets pleine largeur, par-dessus la liste) ---------- */
+.scr-l8-contacts .lc-onglets { position: absolute; left: 0; top: 780px; width: 412px; height: 89px; background: #eaeaea; }
+.scr-l8-contacts .lc-onglet-actif { position: absolute; left: 306px; top: 786px; width: 72px; height: 36px; border-radius: 18px; background: #eaeaea; }
+.scr-l8-contacts .lc-ico { position: absolute; top: 792px; width: 24px; height: 24px; }
+.scr-l8-contacts .lc-txt { position: absolute; top: 826px; margin: 0; white-space: nowrap; font: 400 13px/16px var(--font-ui); color: #1e1715; }
+.scr-l8-contacts .lc-txt.on { font-weight: 500; }
+
+/* Décor du tutoriel : « trou » sous le rond Répondre / Refuser (le libellé reste visible, comme dans Figma) */
+.l8-trou-label { position: absolute; height: 23px; border-radius: 11.5px; background: #f1f1f3; overflow: hidden; }
+.l8-trou-label p { position: absolute; top: 1px; margin: 0; white-space: nowrap; font: 400 16px/19px var(--font-ui); color: #1e1715; }

@@ -1,0 +1,119 @@
+/* Appli Contacts (leçon 5) : la liste (.scr-contacts) et la fiche de Marie (.scr-contact).
+   Couleurs Figma : fond #f1f1f3, surface #eaeaea, texte principal #1e1715, secondaire #5a4f4a. */
+
+/* ---------- Liste ---------- */
+.scr-contacts { background: #f1f1f3; color: #1e1715; }
+.scr-contacts .ct-search {
+  position: absolute;
+  left: 20px;
+  top: 48px;
+  width: 372px;
+  height: 52px;
+  border-radius: 26px;
+  background: #eaeaea;
+}
+.scr-contacts .ct-loupe { position: absolute; left: 20px; top: 14px; width: 24px; height: 24px; }
+.scr-contacts .ct-search-txt {
+  position: absolute;
+  left: 56px;
+  top: 16px;
+  white-space: nowrap;
+  font: 400 16px/19px var(--font-ui);
+  color: #5a4f4a;
+}
+.scr-contacts .ct-title {
+  position: absolute;
+  left: 24px;
+  top: 125px; /* Figma 124 : +1 px pour retomber sur le rendu Figma */
+  white-space: nowrap;
+  font: 500 22px/27px var(--font-ui);
+}
+
+/* Zone qui défile : de y 170 (sous le titre) à y 869 (fond de la barre du bas). */
+.scr-contacts .ct-viewport {
+  position: absolute;
+  left: 0;
+  top: 170px;
+  width: 412px;
+  height: 699px;
+  overflow: hidden;
+}
+.scr-contacts .ct-list { position: absolute; left: 0; width: 412px; will-change: transform; }
+.scr-contacts .ct-row { position: absolute; left: 0; width: 412px; height: 78px; }
+.scr-contacts .ct-avatar { position: absolute; left: 24px; top: 15px; width: 48px; height: 48px; }
+.scr-contacts .ct-avatar img { position: absolute; left: 0; top: 0; width: 48px; height: 48px; }
+/* Initiale : placée à la position Figma (pas centrée au pixel près dans la maquette). */
+.scr-contacts .ct-avatar span {
+  position: absolute;
+  top: 13px; /* Figma 12 : +1 px */
+  white-space: nowrap;
+  font: 500 18px/22px var(--font-ui);
+}
+.scr-contacts .ct-name {
+  position: absolute;
+  left: 88px;
+  top: 17px; /* Figma 16 : +1 px pour retomber sur le rendu Figma */
+  white-space: nowrap;
+  font: 400 18px/22px var(--font-ui);
+}
+.scr-contacts .ct-name.medium { font-weight: 500; }
+.scr-contacts .ct-type {
+  position: absolute;
+  left: 88px;
+  top: 42px;
+  white-space: nowrap;
+  font: 400 13px/16px var(--font-ui);
+  color: #5a4f4a;
+}
+
+/* ---------- Fiche de Marie Dupont ---------- */
+.scr-contact { background: #f1f1f3; color: #1e1715; }
+.scr-contact .cf-back { position: absolute; left: 16px; top: 48px; width: 28px; height: 28px; }
+.scr-contact .cf-photo { position: absolute; left: 156px; top: 90px; width: 100px; height: 100px; }
+.scr-contact .cf-photo img { position: absolute; left: 0; top: 0; width: 100px; height: 100px; }
+.scr-contact .cf-photo span {
+  position: absolute;
+  left: 32.5px;
+  top: 29px; /* Figma 28 : +1 px */
+  white-space: nowrap;
+  font: 500 40px/48px var(--font-ui);
+  color: #fff;
+}
+.scr-contact .cf-name {
+  position: absolute;
+  left: 121px;
+  top: 210px;
+  white-space: nowrap;
+  font: 500 28px/34px var(--font-ui);
+}
+.scr-contact .cf-action { position: absolute; top: 290px; width: 56px; height: 56px; }
+.scr-contact .cf-btn { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
+.scr-contact .cf-ico { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; }
+.scr-contact .cf-label {
+  position: absolute;
+  top: 64px;
+  white-space: nowrap;
+  font: 400 14px/17px var(--font-ui);
+}
+.scr-contact .cf-card {
+  position: absolute;
+  left: 20px;
+  top: 400px;
+  width: 372px;
+  height: 150px;
+  border-radius: 20px;
+  background: #eaeaea;
+}
+.scr-contact .cf-kind {
+  position: absolute;
+  left: 20px;
+  white-space: nowrap;
+  font: 400 13px/16px var(--font-ui);
+  color: #5a4f4a;
+}
+.scr-contact .cf-num {
+  position: absolute;
+  left: 20px;
+  white-space: nowrap;
+  font: 400 20px/24px var(--font-ui);
+}

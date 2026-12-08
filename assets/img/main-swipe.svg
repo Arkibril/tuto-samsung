@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="109.968" height="125.411" viewBox="0 0 109.968 125.411" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Main &#226;&#128;&#147; geste" filter="url(#filter0_d_0_30)">
+<path id="Vector" d="M32.8013 94.5643C34.3138 100.202 30.9588 105.977 25.3213 107.517C19.7113 109.029 13.9088 105.674 12.3963 100.037C10.8838 94.3993 14.2113 88.6242 19.8488 87.1117C25.4863 85.5992 31.2888 88.9268 32.8013 94.5643Z" fill="white" stroke-width="2.0625" stroke="#13120D"/>
+<path id="Vector_2" d="M98.4155 33.7615C98.4155 33.7615 92.2554 37.6664 92.1179 42.7814C91.9804 47.8964 85.0505 69.7314 79.798 79.2189C75.013 87.8539 74.738 89.8891 70.338 88.4591C67.698 87.6066 54.278 87.2765 53.948 82.8765C53.618 78.504 65.2505 76.7165 65.2505 76.7165C65.2505 76.7165 57.8255 77.7065 52.4355 82.079C47.018 86.4515 24.908 101.522 22.1855 100.834C19.518 100.147 16.4105 97.644 18.4455 95.3065C20.453 92.9415 43.3605 72.619 43.3605 72.619C43.3605 72.619 28.648 80.9516 27.218 77.4591C25.8155 73.9666 35.083 61.0965 35.083 61.0965C35.083 61.0965 31.893 66.8715 30.353 62.774C28.813 58.649 32.113 53.479 33.6255 48.694C35.1105 43.909 40.3354 33.569 45.5329 31.149C50.7304 28.729 59.3655 28.399 63.5455 18.554C67.753 8.73652 69.0455 5.93145 69.0455 5.93145" fill="white" stroke-width="2.0625" stroke="#13120D"/>
+</g>
+<defs>
+<filter id="filter0_d_0_30" x="-2.38419e-07" y="5.96046e-08" width="109.968" height="125.411" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="5.5"/>
+<feGaussianBlur stdDeviation="5.5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_30"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_30" result="shape"/>
+</filter>
+</defs>
+</svg>

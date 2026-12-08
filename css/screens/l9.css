@@ -1,0 +1,126 @@
+/* Leçon 9 « Les photos : aimer, modifier, envoyer, supprimer » — écrans propres à la leçon (classes préfixées l9-).
+   La photo en grand et la grille de la Galerie sont celles de la leçon 4 (l4.css) ; ici, ce qui s'y ajoute. */
+
+/* Texte centré sur son milieu Figma (largeur 160 px, voir mid() dans l9-photo.js) */
+.l9-mid { position: absolute; width: 160px; text-align: center; white-space: nowrap; }
+
+/* Dans Figma, la barre d'état est sous le fond noir de l'éditeur et sous le fond de Messages : on la cache aussi. */
+#stage:has(#screens > .screen:last-child :is(.scr-l9-edit, .scr-l9-msg)) #statusbar { visibility: hidden; }
+
+/* ==================== Photo en grand : fenêtre Partager (Figma 268:29452) ==================== */
+.scr-l9-photo { color: #1e1715; }
+.scr-l9-photo .l9-sombre { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.5); }
+.scr-l9-photo .l9-ps-fond { position: absolute; left: 8px; top: 330px; width: 396px; height: 531px; border-radius: 28px; background: #fcfcff; }
+.scr-l9-photo .l9-ps-titre { position: absolute; left: 28px; top: 354px; font: 700 26px/31px var(--font-ui); white-space: nowrap; }
+.scr-l9-photo .l9-ps-taille { position: absolute; left: 28px; top: 392px; font: 400 15px/18px var(--font-ui); color: #78706a; }
+.scr-l9-photo .l9-ps-options { position: absolute; left: 87px; top: 392px; font: 500 15px/18px var(--font-ui); white-space: pre; }
+.scr-l9-photo .l9-ps-apercu { position: absolute; top: 424px; width: 84px; height: 150px; border-radius: 10px; background: #6e645e; }
+.scr-l9-photo .l9-ps-coche-fond { position: absolute; left: 170px; top: 430px; width: 26px; height: 26px; border-radius: 50%; background: #1e1715; }
+.scr-l9-photo .l9-ps-coche { position: absolute; left: 175.3px; top: 435.8px; width: 16px; height: 12px; }
+.scr-l9-photo .l9-ps-rond { position: absolute; left: 272px; top: 430px; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid #1e1715; border-radius: 50%; }
+.scr-l9-photo .l9-ps-sep { position: absolute; left: 0; width: 412px; height: 1px; background: #eaeaea; }
+.scr-l9-photo .l9-ps-proche {
+  position: absolute;
+  top: 606px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 22px/27px var(--font-ui);
+}
+.scr-l9-photo .l9-ps-pastille { position: absolute; top: 646px; width: 22px; height: 22px; box-sizing: border-box; border: 2px solid #1e1715; border-radius: 50%; background: #737373; }
+.scr-l9-photo .l9-ps-appli { position: absolute; top: 722px; width: 56px; height: 56px; }
+.scr-l9-photo .l9-ps-nom { font: 400 13px/16px var(--font-ui); }
+
+/* ==================== Photo en grand : fenêtre Supprimer (Figma 268:29987) ==================== */
+.scr-l9-photo .l9-del-fond { position: absolute; left: 10px; top: 724px; width: 392px; height: 137px; border-radius: 26px; background: #e2e2e6; }
+.scr-l9-photo .l9-del-question { position: absolute; left: 34px; top: 750px; font: 400 17px/24px var(--font-ui); white-space: nowrap; }
+.scr-l9-photo .l9-del-annuler { position: absolute; left: 76px; top: 813px; font: 700 18px/22px var(--font-ui); }
+.scr-l9-photo .l9-del-sep { position: absolute; left: 206px; top: 811px; width: 1px; height: 26px; background: #737373; }
+.scr-l9-photo .l9-del-ok { position: absolute; left: 212px; top: 814px; font: 700 16px/19px var(--font-ui); color: #db4d45; white-space: nowrap; }
+
+/* ==================== Photo ouverte depuis la Corbeille (Figma 268:31560, 268:31742) ==================== */
+.scr-l9-photo.l9-corb .l4v-tools,
+.scr-l9-photo.l9-corb .l4v-tool,
+.scr-l9-photo.l9-corb .l4v-more,
+.scr-l9-photo.l9-corb .l4v-actions,
+.scr-l9-photo.l9-corb .l4v-act { display: none; }
+.scr-l9-photo .l9-cb-barre { position: absolute; left: 106px; top: 786px; width: 200px; height: 66px; border-radius: 33px; background: #f1f1f3; }
+.scr-l9-photo .l9-cb-ico { position: absolute; top: 794px; width: 24px; height: 24px; }
+.scr-l9-photo .l9-cb-txt { font: 400 13px/16px var(--font-ui); }
+.scr-l9-photo .l9-toast { position: absolute; left: 91px; top: 716px; width: 230px; height: 46px; border-radius: 23px; background: #e2e2e6; }
+.scr-l9-photo .l9-toast-txt { font: 400 16px/19px var(--font-ui); }
+
+/* ==================== Écran pour modifier (Figma 268:29033) ==================== */
+.scr-l9-edit { background: #010102; color: #fff; }
+.scr-l9-edit .l9-ed-annuler { position: absolute; left: 20px; top: 52px; font: 500 17px/21px var(--font-ui); }
+/* « Enregistrer » : bord droit Figma à 398 px (la police du téléphone n'a pas tout à fait la largeur d'Inter) */
+.scr-l9-edit .l9-ed-enregistrer { position: absolute; right: 14px; top: 52px; font: 500 17px/21px var(--font-ui); color: #78aaff; white-space: nowrap; }
+.scr-l9-edit .l9-ed-photo { position: absolute; left: 24px; top: 130px; width: 364px; height: 470px; border-radius: 8px; background: #222 center / cover no-repeat; }
+.scr-l9-edit .l9-ed-outil { position: absolute; top: 700px; width: 26px; height: 26px; }
+.scr-l9-edit .l9-ed-nom { top: 736px; font: 400 13px/16px var(--font-ui); color: #d2cac4; }
+.scr-l9-edit .l9-ed-sep { position: absolute; left: 0; top: 780px; width: 412px; height: 1px; background: #3c3632; }
+
+/* ==================== Messages : conversation avec Marie (Figma 344:16167, 268:29737) ==================== */
+.scr-l9-msg { background: #f8f5f2; color: #1e1715; }
+.scr-l9-msg .l9-msg-retour { position: absolute; left: 16px; top: 50px; width: 26px; height: 26px; }
+.scr-l9-msg .l9-msg-avatar {
+  position: absolute;
+  left: 54px;
+  top: 44px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 500 18px/22px var(--font-ui);
+}
+.scr-l9-msg .l9-msg-nom { position: absolute; left: 106px; top: 53px; font: 500 18px/22px var(--font-ui); white-space: nowrap; }
+.scr-l9-msg .l9-msg-sep { position: absolute; left: 0; top: 100px; width: 412px; height: 1px; background: #eaeaea; }
+.scr-l9-msg .l9-msg-recu { position: absolute; left: 24px; top: 150px; width: 230px; height: 48px; border-radius: 20px; background: #eaeaea; }
+.scr-l9-msg .l9-msg-recu-txt { position: absolute; left: 38px; top: 164px; font: 400 15px/18px var(--font-ui); white-space: nowrap; }
+.scr-l9-msg .l9-msg-jointe { position: absolute; left: 28px; top: 676px; width: 100px; height: 100px; border-radius: 14px; background: #ddd center / cover no-repeat; }
+.scr-l9-msg .l9-msg-jointe-txt { position: absolute; left: 140px; top: 718px; font: 400 13px/16px var(--font-ui); color: #78706a; white-space: nowrap; }
+.scr-l9-msg .l9-msg-envoyee { position: absolute; left: 212px; top: 420px; width: 176px; height: 176px; border-radius: 18px; background: #ddd center / cover no-repeat; }
+/* « 12:15 · Envoyé » : bord droit Figma à 391 px */
+.scr-l9-msg .l9-msg-heure { position: absolute; right: 21px; top: 604px; font: 400 13px/16px var(--font-ui); color: #78706a; white-space: nowrap; }
+.scr-l9-msg .l9-msg-champ { position: absolute; left: 16px; top: 790px; width: 312px; height: 56px; border-radius: 28px; background: #fcfcff; }
+.scr-l9-msg .l9-msg-placeholder { position: absolute; left: 40px; top: 808px; font: 400 16px/19px var(--font-ui); color: #78706a; }
+.scr-l9-msg .l9-msg-envoyer { position: absolute; left: 340px; top: 790px; width: 56px; height: 56px; border-radius: 50%; background: #fd4d1b; }
+.scr-l9-msg .l9-msg-envoyer img { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; }
+
+/* ==================== Galerie : fenêtre du Menu (Figma 268:30626) ==================== */
+.scr-l4-galerie .l9-gm-sombre { position: absolute; left: 0; top: 0; width: 412px; height: 869px; background: rgba(1, 1, 2, 0.45); }
+.scr-l4-galerie .l9-gm-fond { position: absolute; left: 10px; top: 632px; width: 392px; height: 229px; border-radius: 28px; background: #fcfcff; }
+.scr-l4-galerie .l9-gm-rond { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: #eaeaea; }
+.scr-l4-galerie .l9-gm-ico { position: absolute; width: 24px; height: 24px; }
+.scr-l4-galerie .l9-gm-nom { font: 400 14px/17px var(--font-ui); color: #1e1715; }
+
+/* ==================== Corbeille (Figma 268:30935) ==================== */
+.scr-l9-corbeille { background: #f1f1f3; color: #1e1715; }
+.scr-l9-corbeille .l9-cb-retour { position: absolute; left: 12px; top: 44px; width: 24px; height: 24px; }
+.scr-l9-corbeille .l9-cb-titre { position: absolute; left: 48px; top: 38px; font: 700 26px/31px var(--font-ui); white-space: nowrap; }
+.scr-l9-corbeille .l9-cb-sous { position: absolute; left: 48px; top: 72px; font: 400 15px/18px var(--font-ui); color: #6f6762; white-space: pre; }
+/* « Sélectionner » : bord droit Figma à 362 px */
+.scr-l9-corbeille .l9-cb-select { position: absolute; right: 50px; top: 52px; font: 700 17px/21px var(--font-ui); white-space: nowrap; }
+.scr-l9-corbeille .l9-cb-plus { position: absolute; left: 366px; top: 50px; width: 26px; height: 26px; }
+.scr-l9-corbeille .l9-cb-info { position: absolute; left: 24px; top: 116px; width: 364px; font: 400 16px/24px var(--font-ui); }
+.scr-l9-corbeille .l9-cb-photo { position: absolute; width: 101px; height: 101px; background: #ddd center / cover no-repeat; }
+.scr-l9-corbeille .l9-cb-jours {
+  position: absolute;
+  left: 0;
+  top: 73px;
+  width: 101px;
+  height: 28px;
+  padding-top: 5px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.35);
+  text-align: center;
+  font: 500 14px/17px var(--font-ui);
+  color: #fff;
+}

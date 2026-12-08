@@ -1,0 +1,255 @@
+/* Leçon 5 « Les 3 boutons » : écran d'accueil (.scr-home), toutes les applications (.scr-apps),
+   applications ouvertes (.scr-recents). Positions Figma en px, repère 412 × 917. */
+
+/* ==================== Accueil ==================== */
+.scr-home { background: linear-gradient(#3a3330, #242128); color: #fff; -webkit-font-smoothing: antialiased; }
+.scr-home .hm-wall { position: absolute; left: 0; top: 0; width: 412px; height: 917px; }
+
+/* Widget Météo */
+.scr-home .hm-weather {
+  position: absolute;
+  left: 19px;
+  top: 278px;
+  width: 174px;
+  height: 200px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(#4f86de, #5d9be6);
+}
+.scr-home .hm-sun { position: absolute; left: 96px; top: 18px; width: 60px; height: 60px; }
+.scr-home .hm-temp {
+  position: absolute;
+  left: 18px;
+  top: 96px;
+  white-space: nowrap;
+  font: 600 24px/29px var(--font-ui);
+}
+.scr-home .hm-forecast {
+  position: absolute;
+  left: 18px;
+  top: 128px;
+  white-space: nowrap;
+  font: 400 14px/19px var(--font-ui);
+}
+.scr-home .hm-city {
+  position: absolute;
+  left: 18px;
+  top: 170px;
+  white-space: nowrap;
+  font: 400 14px/17px var(--font-ui);
+  color: #e0edff;
+}
+
+/* Widget Now brief */
+.scr-home .hm-brief {
+  position: absolute;
+  left: 219px;
+  top: 282px;
+  width: 174px;
+  height: 79px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: linear-gradient(to right, #9dc3f5, #d9f7f0);
+}
+.scr-home .hm-brief-circle { position: absolute; left: 11px; top: 14px; width: 50px; height: 50px; }
+.scr-home .hm-brief-icon { position: absolute; left: 20.8px; top: 23.8px; width: 26.4px; height: 20.4px; }
+.scr-home .hm-brief-txt {
+  position: absolute;
+  left: 70px;
+  top: 28px;
+  white-space: nowrap;
+  font: 600 17px/21px var(--font-ui);
+  color: #111;
+}
+
+/* Widget Santé */
+.scr-home .hm-health {
+  position: absolute;
+  left: 219px;
+  top: 394px;
+  width: 174px;
+  height: 79px;
+  border-radius: 40px;
+  overflow: hidden;
+  background: rgba(216, 214, 216, 0.85);
+}
+.scr-home .hm-heart { position: absolute; left: 22.5px; top: 20.5px; width: 35px; height: 33.3px; }
+.scr-home .hm-dot { position: absolute; left: 96px; width: 13px; height: 13px; }
+.scr-home .hm-count {
+  position: absolute;
+  left: 116px;
+  white-space: nowrap;
+  font: 500 13px/16px var(--font-ui);
+  color: #111;
+}
+
+/* Barre de recherche Google */
+.scr-home .hm-search {
+  position: absolute;
+  left: 20px;
+  top: 519px;
+  width: 372px;
+  height: 53px;
+  border-radius: 27px;
+  background: #ececee;
+}
+.scr-home .hm-g { position: absolute; left: 34px; top: 531.5px; width: 27px; height: 27px; }
+.scr-home .hm-micro { position: absolute; left: 313px; top: 534px; width: 14px; height: 21px; }
+.scr-home .hm-lens { position: absolute; left: 349px; top: 533px; width: 26px; height: 26px; }
+
+/* Applis, dossier Google, dock */
+.scr-home .hm-app { position: absolute; top: 617px; width: 66px; height: 66px; }
+.scr-home .hm-label {
+  position: absolute;
+  top: 689px;
+  width: 98px;
+  text-align: center;
+  white-space: nowrap;
+  font: 500 13px/16px var(--font-ui);
+}
+.scr-home .hm-folder {
+  position: absolute;
+  left: 320px;
+  top: 617px;
+  width: 66px;
+  height: 66px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(185, 183, 186, 0.9);
+}
+.scr-home .hm-folder img { position: absolute; width: 15px; height: 15px; }
+.scr-home .hm-page-home { position: absolute; left: 195.5px; top: 734.3px; width: 10px; height: 10.2px; }
+.scr-home .hm-page-2 { position: absolute; left: 212px; top: 736px; width: 7px; height: 7px; }
+.scr-home .hm-dock { position: absolute; top: 778px; width: 66px; height: 66px; }
+
+/* ==================== Toutes les applications ==================== */
+.scr-apps { background: linear-gradient(#3a3330, #242128); color: #fff; -webkit-font-smoothing: antialiased; }
+.scr-apps .ap-wall { position: absolute; left: 0; top: 0; width: 412px; height: 917px; }
+.scr-apps .ap-icon { position: absolute; width: 56px; height: 56px; }
+.scr-apps .ap-icon > img { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
+.scr-apps .ap-label {
+  position: absolute;
+  width: 80px;
+  text-align: center;
+  font: 400 12px/14.5px var(--font-ui);
+}
+
+/* Icône Agenda (56 px) */
+.scr-apps .ap-agenda { position: absolute; inset: 0; }
+.scr-apps .ap-agenda .ag-bg { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
+.scr-apps .ap-agenda .ag-date { position: absolute; left: 13.6px; top: 13.6px; width: 28.8px; height: 8px; }
+.scr-apps .ap-agenda .ag-int { position: absolute; left: 0.8px; top: 0; width: 54.4px; height: 17.6px; }
+.scr-apps .ap-agenda .ag-mon {
+  position: absolute;
+  left: 14.2px;
+  top: 4.4px; /* Figma 3.2 : +1.2 px pour retomber sur le rendu Figma */
+  width: 27.2px;
+  text-align: center;
+  font: 600 11.2px/14.4px var(--font-ui);
+  text-transform: uppercase;
+  color: #fff;
+}
+.scr-apps .ap-agenda .ag-day {
+  position: absolute;
+  left: 0.8px;
+  top: 24px;
+  width: 54.4px;
+  text-align: center;
+  font: 600 29.6px/22.8px var(--font-ui);
+  color: #000;
+}
+
+/* Recherche */
+.scr-apps .ap-search {
+  position: absolute;
+  left: 20px;
+  top: 800px;
+  width: 372px;
+  height: 52px;
+  border-radius: 26px;
+  background: #ececee;
+}
+.scr-apps .ap-loupe { position: absolute; left: 20px; top: 14px; width: 24px; height: 24px; }
+.scr-apps .ap-search-txt {
+  position: absolute;
+  left: 56px;
+  top: 16px;
+  white-space: nowrap;
+  font: 400 16px/19px var(--font-ui);
+  color: #5a4f4a;
+}
+
+/* ==================== Applications ouvertes ==================== */
+.scr-recents { background: #f1f1f3; color: #1e1715; }
+.scr-recents .rc-side {
+  position: absolute;
+  top: 163px;
+  width: 240px;
+  height: 380px;
+  border-radius: 18px;
+  background: #eaeaea;
+  opacity: 0.5;
+}
+.scr-recents .rc-galerie { left: 17px; }
+.scr-recents .rc-galerie.tall { height: 484px; }
+.scr-recents .rc-messages { left: 300px; }
+
+/* Carte centrale (icône + miniature), déplacée par le moteur */
+.scr-recents .rc-card { position: absolute; left: 76px; top: 103px; width: 260px; height: 460px; }
+.scr-recents .rc-card.is-messages { height: 577px; }
+.scr-recents .rc-thumb {
+  position: absolute;
+  left: 0;
+  top: 30px;
+  width: 260px;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fcfcff;
+}
+.scr-recents .is-messages .rc-thumb { height: 547px; border-radius: 18px; background: #eaeaea; }
+.scr-recents .rc-icon { position: absolute; left: 102px; top: 0; width: 56px; height: 56px; }
+.scr-recents .rc-title {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  white-space: nowrap;
+  font: 500 16px/19px var(--font-ui);
+}
+.scr-recents .rc-photo { position: absolute; left: 20px; width: 32px; height: 32px; }
+.scr-recents .rc-name {
+  position: absolute;
+  left: 64px;
+  width: 120px;
+  height: 12px;
+  border-radius: 6px;
+  background: #5a4f4a;
+}
+.scr-recents .rc-bubble { position: absolute; border-radius: 16px; }
+.scr-recents .rc-bubble.in { background: #eaeaea; }
+.scr-recents .rc-bubble.out { background: #99948f; }
+.scr-recents .rc-field {
+  position: absolute;
+  left: 16px;
+  top: 490px;
+  width: 228px;
+  height: 40px;
+  border-radius: 20px;
+  background: #eaeaea;
+}
+
+.scr-recents .rc-more { position: absolute; left: 372px; top: 60px; width: 24px; height: 28px; }
+.scr-recents .rc-closeall {
+  position: absolute;
+  left: 104px;
+  top: 712px;
+  width: 204px;
+  height: 50px;
+  border: 1.5px solid #78706a;
+  border-radius: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 400 20px/24px var(--font-ui);
+}
+.scr-recents .rc-sugg { position: absolute; top: 790px; width: 62px; height: 62px; }

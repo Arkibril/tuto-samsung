@@ -1,0 +1,114 @@
+/* Leçon 10 — écrans propres à la leçon (classes préfixées l10-)
+   Paramètres (.scr-l10-param, aussi utilisé en leçon 11), Connexions (.scr-l10-connexions), Wi-Fi (.scr-l10-wifi).
+   Positions Figma en px, repère 412 × 917 ; interlignes = hauteur des textes Figma (Inter « normal »). */
+
+.scr-l10 { background: #f1f1f3; color: #1e1715; font-family: var(--font-ui); }
+.scr-l10 .l10-t { position: absolute; margin: 0; white-space: nowrap; font: 400 18px/22px var(--font-ui); }
+.scr-l10 img { position: absolute; display: block; max-width: none; }
+
+/* En-têtes */
+.scr-l10 .l10-retour { left: 16px; top: 48px; width: 28px; height: 28px; }
+.scr-l10 .l10-title { left: 56px; top: 46px; font: 500 26px/31px var(--font-ui); }
+
+/* ==================== Paramètres ==================== */
+.scr-l10 .l10-param-title { left: 24px; top: 56px; font: 500 30px/36px var(--font-ui); }
+.scr-l10 .l10-param-loupe { left: 356px; top: 64px; width: 24px; height: 24px; }
+
+/* Lignes de réglage (rond 44 px + icône 24 px) */
+.scr-l10 .l10-rond { left: 24px; width: 44px; height: 44px; }
+.scr-l10 .l10-ico { left: 34px; width: 24px; height: 24px; }
+.scr-l10 .l10-row-t { left: 84px; font: 400 18px/22px var(--font-ui); }
+.scr-l10 .l10-row-s { left: 84px; font: 400 13px/16px var(--font-ui); color: #5a4f4a; }
+
+/* Interrupteurs (éteint gris, allumé bleu) */
+.scr-l10 .l10-switch { position: absolute; width: 52px; height: 30px; border-radius: 15px; background: #c9c2bb; }
+.scr-l10 .l10-switch.on { background: #387aff; }
+.scr-l10 .l10-knob { width: 24px; height: 24px; }
+
+/* ==================== Wi-Fi ==================== */
+.scr-l10 .l10-wifi-main { position: absolute; left: 20px; top: 110px; width: 372px; height: 72px; border-radius: 36px; background: #eaeaea; }
+.scr-l10 .l10-wifi-state { left: 44px; top: 134px; font: 500 20px/24px var(--font-ui); }
+.scr-l10 .l10-wifi-off { left: 36px; top: 220px; width: 340px; white-space: normal; font: 400 16px/19px var(--font-ui); color: #5a4f4a; }
+.scr-l10 .l10-wifi-dispo { left: 24px; top: 210px; font: 400 14px/17px var(--font-ui); color: #5a4f4a; }
+.scr-l10 .l10-signal { left: 28px; width: 28px; height: 28px; }
+.scr-l10 .l10-net { left: 72px; }
+.scr-l10 .l10-connecte { color: #2e7d32; }
+.scr-l10 .l10-cadenas { left: 356px; width: 20px; height: 20px; }
+
+/* Fenêtre « mot de passe » : fond assombri (barre du bas comprise), fenêtre blanche */
+.scr-l10 .l10-fondnav { position: absolute; left: 0; top: 869px; width: 412px; height: 48px; background: #f8f5f2; }
+.scr-l10 .l10-assomb { position: absolute; inset: 0; background: rgba(1, 1, 2, 0.5); }
+.scr-l10 .l10-dlg { position: absolute; left: 20px; width: 372px; height: 280px; border-radius: 28px; background: #fcfcff; }
+.scr-l10 .l10-dlg-title { left: 24px; top: 24px; font: 500 22px/27px var(--font-ui); }
+.scr-l10 .l10-dlg-label { left: 24px; top: 68px; font: 400 14px/17px var(--font-ui); color: #5a4f4a; }
+.scr-l10 .l10-dlg-field {
+  position: absolute;
+  left: 24px;
+  top: 90px;
+  width: 324px;
+  height: 56px;
+  box-sizing: border-box;
+  padding-left: 16px;
+  display: flex;
+  align-items: flex-start;
+  border-radius: 12px;
+  background: #eaeaea;
+}
+.scr-l10 .l10-dlg-typed { margin-top: 13px; white-space: pre; font: 400 22px/27px var(--font-ui); }
+.scr-l10 .l10-dlg-cursor { margin: 12px 0 0 2px; width: 2px; height: 32px; background: #1e1715; }
+.scr-l10 .l10-check {
+  position: absolute;
+  left: 24px;
+  top: 162px;
+  width: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  border: 2px solid #1e1715;
+  border-radius: 4px;
+  background: #fcfcff;
+}
+.scr-l10 .l10-check.on { background: #fd4d1b; }
+.scr-l10 .l10-coche { position: absolute; left: 1.75px; top: 3.75px; overflow: visible; }
+.scr-l10 .l10-dlg-show { left: 56px; top: 163px; font: 400 15px/18px var(--font-ui); }
+.scr-l10 .l10-dlg-cancel { left: 120px; top: 226px; font: 500 17px/21px var(--font-ui); }
+.scr-l10 .l10-dlg-btn {
+  position: absolute;
+  left: 216px;
+  top: 212px;
+  width: 132px;
+  height: 48px;
+  box-sizing: border-box;
+  padding: 14px 0 0 19px; /* texte placé comme dans Figma (19 px, 14 px), pas tout à fait centré */
+  border-radius: 24px;
+  background: #3e82f7;
+  color: #fff;
+  font: 400 16px/19px var(--font-ui);
+}
+
+/* Clavier (AZERTY / chiffres) : touches 36 × 46, une colonne tous les 40 px */
+.scr-l10 .l10-kb { position: absolute; left: 0; top: 600px; width: 412px; height: 269px; background: #eaeaea; }
+.scr-l10 .l10-key {
+  position: absolute;
+  width: 36px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #fcfcff;
+  color: #1e1715;
+  font: 400 20px/24px var(--font-ui);
+}
+.scr-l10 .l10-key-sp { background: #c9c2bb; font: 400 14px/17px var(--font-ui); }
+.scr-l10 .l10-key-maj { left: 6px; top: 714px; width: 52px; }
+.scr-l10 .l10-key-maj.on { background: #3e82f7; color: #fff; }
+.scr-l10 .l10-key-del { left: 352px; top: 714px; width: 54px; }
+.scr-l10 .l10-key-del img { position: static; width: 24px; height: 24px; }
+.scr-l10 .l10-key-num { left: 6px; top: 766px; width: 70px; }
+.scr-l10 .l10-key-space { left: 84px; top: 766px; width: 244px; }
+.scr-l10 .l10-key-ok { left: 336px; top: 766px; width: 70px; background: #3e82f7; color: #fff; font: 500 16px/19px var(--font-ui); }
+/* Touche enfoncée (le moteur ajoute .pressed pendant l'appui) */
+.scr-l10 .l10-key.pressed { filter: brightness(0.85); }
+
+/* Couche tutoriel : flèche fine vers l'icône Wi-Fi de la barre d'état (étape l10.icone) */
+.l10-fleche-icone { position: absolute; left: 263px; top: 42px; overflow: visible; pointer-events: none; }

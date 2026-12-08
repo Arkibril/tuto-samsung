@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Tests des gestes (dev)</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icon-192.png">
+  <link rel="preload" href="assets/fonts/Luciole-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Luciole-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/screens/phone.css">
+  <link rel="stylesheet" href="css/screens/app.css">
+  <link rel="stylesheet" href="css/screens/l2.css">
+  <link rel="stylesheet" href="css/screens/l5.css">
+  <link rel="stylesheet" href="css/screens/contacts.css">
+  <link rel="stylesheet" href="css/screens/l3.css">
+  <link rel="stylesheet" href="css/screens/l4.css">
+  <link rel="stylesheet" href="css/screens/l6.css">
+  <link rel="stylesheet" href="css/screens/l7.css">
+  <link rel="stylesheet" href="css/screens/l8.css">
+  <link rel="stylesheet" href="css/screens/l9.css">
+  <link rel="stylesheet" href="css/screens/l10.css">
+  <link rel="stylesheet" href="css/screens/l11.css">
+</head>
+<body>
+  <div id="stage">
+    <div id="screens"></div>
+    <div id="statusbar"></div>
+    <div id="navbar"></div>
+    <div id="tuto"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <pre id="out" style="position:fixed;left:420px;top:0;margin:0;font:12px monospace;white-space:pre-wrap;width:600px"></pre>
+  <!-- Usage (headless) : dev/test.html?fixed=1&t=l5   → exécute dev/tests/l5.js, résultats dans #out.
+       chrome --headless=new --dump-dom --virtual-time-budget=60000 "http://localhost:8766/dev/test.html?fixed=1&t=l5" -->
+  <script type="module">
+    // lire ?t= avant main.js (qui réécrit l'adresse)
+    const name = new URLSearchParams(location.search).get('t');
+    await import('./js/main.js');
+    const out = document.getElementById('out');
+    const L = document.getElementById('tuto');
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const idle = async () => { await sleep(20); for (let i = 0; i < 300; i++) { if (!tuto.busy && !tuto.host.busy) return; await sleep(30); } };
+    const fire = (type, x, y, id = 1) => L.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: id, bubbles: true, isPrimary: id === 1, pointerType: 'touch' }));
+    const toast = () => { const t = document.getElementById('toast'); return t.classList.contains('show') ? t.textContent.trim() : ''; };
+    const line = (x0, y0, x1, y1, n = 12) => Array.from({ length: n + 1 }, (_, i) => [x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n]);
+    const T = {
+      sleep, idle, fire, toast, line,
+      /** Ouvre une étape directement (sans transition). */
+      async step(id) { await tuto.go(id, 'NONE'); await idle(); return tuto.id; },
+      /** Toucher bref en (x, y), repère 412 × 917. */
+      async tap(x, y, ms = 60) { fire('pointerdown', x, y); await sleep(ms); fire('pointerup', x, y); await sleep(40); await idle(); },
+      /** Appui long. */
+      async hold(x, y, ms = 950) { return T.tap(x, y, ms); },
+      /** Glisser le long d'une liste de points [[x, y], …], dt ms entre deux points. */
+      async path(pts, dt = 16, id = 1) { fire('pointerdown', ...pts[0], id); for (const p of pts.slice(1)) { await sleep(dt); fire('pointermove', ...p, id); } fire('pointerup', ...pts[pts.length - 1], id); await sleep(40); await idle(); },
+      async swipe(x0, y0, x1, y1) { return T.path(line(x0, y0, x1, y1)); },
+      async double(x, y) { await T.tap(x, y); await sleep(120); await T.tap(x, y); },
+      /** Deux doigts : écarte (ou rapproche si d < 0) de d px chacun, horizontalement autour de (x, y). */
+      async pinch(x, y, d = 70) { fire('pointerdown', x - 25, y, 1); await sleep(30); fire('pointerdown', x + 25, y, 2); for (let i = 1; i <= 8; i++) { await sleep(30); fire('pointermove', x - 25 - i * d / 8, y, 1); fire('pointermove', x + 25 + i * d / 8, y, 2); } fire('pointerup', x + 25 + d, y, 2); await sleep(30); fire('pointerup', x - 25 - d, y, 1); await sleep(60); await idle(); },
+      /** Glisser-déposer : appui (ms), puis glisser jusqu'à (x1, y1). */
+      async dragTo(x0, y0, x1, y1, ms = 600) { fire('pointerdown', x0, y0); await sleep(ms); for (const [x, y] of line(x0, y0, x1, y1).slice(1)) { await sleep(20); fire('pointermove', x, y); } fire('pointerup', x1, y1); await sleep(60); await idle(); },
+      /** Centre de la zone n° i de l'étape en cours (zones 'r' seulement). */
+      center(i = 0) { const r = tuto.step.zones[i].r; return [r[0] + r[2] / 2, r[1] + r[3] / 2]; },
+      get id() { return tuto.id; },
+    };
+    const res = [];
+    const errors = [];
+    addEventListener('error', (e) => errors.push(String(e.message)));
+    addEventListener('unhandledrejection', (e) => errors.push(String(e.reason)));
+    try {
+      const run = (await import(`./dev/tests/${name}.js`)).default;
+      await run(T, (label, ok, extra = '') => res.push(`${ok ? 'OK  ' : 'FAIL'} ${label}${extra ? ` — ${extra}` : ''}`));
+    } catch (e) { res.push(`ERREUR ${e?.stack || e}`); }
+    out.textContent = `${res.join('\n')}\n${errors.length ? `ERREURS JS : ${errors.join(' | ')}` : 'aucune erreur JS'}\nFIN`;
+  </script>
+</body>
+</html>

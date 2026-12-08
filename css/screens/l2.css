@@ -1,0 +1,173 @@
+/* Leçon 2 « Déverrouiller » : écran éteint, code PIN, dessin secret, empreinte */
+
+/* ---------- Écran éteint (Figma 268:14237) ---------- */
+.scr-off { background: #010102; }
+.scr-off .off-label {
+  position: absolute;
+  left: 7px; /* centré sur x = 209.5, comme dans Figma */
+  right: 0;
+  top: 440px;
+  text-align: center;
+  font: 400 14px/17px var(--font-ui);
+  color: #5a4f4a;
+  white-space: nowrap;
+}
+/* Boutons sur la tranche droite du téléphone */
+.scr-off .off-btn { position: absolute; left: 404px; width: 8px; border-radius: 4px; }
+.scr-off .off-volume { top: 170px; height: 70px; background: #8a7f78; }
+.scr-off .off-power { top: 280px; height: 90px; background: #c9c2bb; }
+
+/* ---------- Code PIN (Figma 268:14789 … 268:14926) ---------- */
+.scr-pin { background: #4a423d; color: #fff; }
+.scr-pin .pin-padlock { position: absolute; left: 194px; top: 46px; width: 24px; height: 24px; }
+.scr-pin .pin-title {
+  position: absolute;
+  left: 12px; /* texte centré sur x = 212, comme dans Figma */
+  right: 0;
+  top: 258px;
+  text-align: center;
+  font: 700 20px/24px var(--font-ui);
+  white-space: nowrap;
+}
+.scr-pin .pin-hint {
+  position: absolute;
+  left: 18px; /* centré sur x = 215 */
+  right: 0;
+  top: 290px;
+  text-align: center;
+  font: 400 14px/17px var(--font-ui);
+  color: #d9d9e0;
+  white-space: nowrap;
+}
+/* Ronds remplis : 12 × 12, espacés de 24, centrés sur x = 206 */
+.scr-pin .pin-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 294px;
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+.scr-pin .pin-dots i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #fcfcff; }
+
+/* Touche : zone 100 × 82, rond 70 × 70 en (15, 6) */
+.scr-pin .pin-key { position: absolute; width: 100px; height: 82px; }
+.scr-pin .pin-c {
+  position: absolute;
+  left: 15px;
+  top: 6px;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #6b697a;
+  color: #fff;
+  transition: background-color 0.18s ease-out, color 0.18s ease-out;
+}
+.scr-pin .pin-num,
+.scr-pin .pin-abc,
+.scr-pin .pin-ok-txt {
+  position: absolute;
+  left: 1px; /* les chiffres Figma sont ~1 px à droite du centre du rond */
+  width: 70px;
+  text-align: center;
+  white-space: nowrap;
+}
+.scr-pin .pin-num { top: 13px; font: 400 28px/34px var(--font-ui); }
+.scr-pin .solo .pin-num { top: 19px; }
+.scr-pin .pin-abc { top: 45px; font: 400 10px/12px var(--font-ui); }
+.scr-pin .pin-ok .pin-c { background: #4d4d57; color: #bfbfc7; }
+.scr-pin .pin-ok-txt { top: 25px; font: 500 18px/22px var(--font-ui); }
+/* Icône Effacer (28 × 28) : le SVG sert de masque pour pouvoir changer sa couleur à l'appui */
+.scr-pin .pin-del-ico {
+  position: absolute;
+  left: 21px;
+  top: 21px;
+  width: 28px;
+  height: 28px;
+  background: currentColor;
+  -webkit-mask: url("../../assets/img/pin-effacer.svg") center / 28px 28px no-repeat;
+  mask: url("../../assets/img/pin-effacer.svg") center / 28px 28px no-repeat;
+}
+/* Appuyé (composant 382:17727, État=Appuyé) : rond blanc, texte et icône #1c1c1f */
+.scr-pin .pin-key.pressed .pin-c,
+.scr-pin .pin-ok.pressed .pin-c {
+  background: #fff;
+  color: #1c1c1f;
+  transition-duration: 0.06s;
+}
+
+.scr-pin .pin-sos {
+  position: absolute;
+  left: 124px;
+  top: 680px;
+  width: 164px;
+  height: 38px;
+  padding-left: 9px; /* texte centré sur x = 210.5, comme dans Figma */
+  border-radius: 19px;
+  background: #52525c;
+  font: 500 15px/38px var(--font-ui);
+  text-align: center;
+  white-space: nowrap;
+}
+.scr-pin .pin-finger { position: absolute; left: 186px; top: 752px; width: 40px; height: 40px; }
+
+/* ---------- Dessin secret (Figma 268:14491) ---------- */
+.scr-pattern { background: #4a423d; color: #fff; }
+.scr-pattern .pat-padlock { position: absolute; left: 194px; top: 80px; width: 24px; height: 24px; }
+.scr-pattern .pat-title {
+  position: absolute;
+  left: 13px; /* centré sur x = 212.5 */
+  right: 0;
+  top: 124px;
+  text-align: center;
+  font: 400 20px/24px var(--font-ui);
+  white-space: nowrap;
+}
+/* Zone 56 × 56 (blanc à 12 %) et point 14 × 14 au centre */
+.scr-pattern .pat-dot {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(252, 252, 255, 0.12);
+}
+.scr-pattern .pat-dot i {
+  position: absolute;
+  left: 21px;
+  top: 21px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fcfcff;
+}
+.scr-pattern .pat-sos {
+  position: absolute;
+  left: 50px;
+  top: 720px;
+  font: 500 16px/19px var(--font-ui);
+  white-space: nowrap;
+}
+
+/* ---------- Empreinte (Figma 268:14569) : base de l'écran verrouillé (classes lock-*) ---------- */
+.scr-finger { background: #1b1b2b; color: #fff; }
+.scr-finger .finger-sensor {
+  position: absolute;
+  left: 170px;
+  top: 724px;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(252, 252, 255, 0.15);
+}
+.scr-finger .finger-sensor img { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; }
+.scr-finger .finger-hint {
+  position: absolute;
+  left: 9px; /* centré sur x = 210.5 */
+  right: 0;
+  top: 812px;
+  text-align: center;
+  font: 400 14px/17px var(--font-ui);
+  white-space: nowrap;
+}

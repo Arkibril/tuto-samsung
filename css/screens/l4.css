@@ -1,0 +1,139 @@
+/* Leçon 4 « Les gestes de base » — écrans propres à la leçon (classes préfixées l4-)
+   Galerie (grille, photo en grand), accueil avec menu d'appui long, accueil en mode édition, décor du tutoriel. */
+
+/* ==================== Galerie : grille (Figma 268:16794) ==================== */
+.scr-l4-galerie { background: #f1f1f3; color: #1e1715; }
+.scr-l4-galerie .l4g-scroll { position: absolute; inset: 0; }
+.scr-l4-galerie .l4g-inner { position: absolute; left: 0; width: 412px; height: 1129px; }
+.scr-l4-galerie .l4g-top { position: absolute; top: 58px; width: 26px; height: 26px; }
+.scr-l4-galerie .l4g-date {
+  position: absolute;
+  left: 16px;
+  font: 700 18px/22px var(--font-ui);
+  white-space: nowrap;
+}
+.scr-l4-galerie .l4g-photo {
+  position: absolute;
+  width: 101px;
+  height: 101px;
+  background: #ddd center / cover no-repeat;
+}
+.scr-l4-galerie .l4g-sb { position: absolute; left: 0; top: 0; width: 412px; height: 44px; background: #f1f1f3; }
+.scr-l4-galerie .l4g-tabs {
+  position: absolute;
+  left: 43px;
+  top: 800px;
+  width: 326px;
+  height: 62px;
+  box-sizing: border-box;
+  border: 1px solid #d1d1d1;
+  border-radius: 31px;
+  background: #fcfcff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+/* positions Figma relatives au cadre de 326 × 62 (la bordure de 1 px est intérieure) */
+.scr-l4-galerie .l4g-tab-on { position: absolute; left: 3px; top: 3px; width: 84px; height: 54px; margin: -1px; border-radius: 27px; background: #eaeaea; }
+.scr-l4-galerie .l4g-tab-ico { position: absolute; top: 6px; width: 24px; height: 24px; margin-left: -1px; }
+.scr-l4-galerie .l4g-tab-txt {
+  position: absolute;
+  top: 34px;
+  margin-left: -1px;
+  font: 400 12px/15px var(--font-ui);
+  white-space: nowrap;
+}
+.scr-l4-galerie .l4g-tab-txt.on { font-weight: 500; }
+
+/* ==================== Galerie : photo en grand (Figma 268:17767) ==================== */
+.scr-l4-photo { background: #fff; }
+.scr-l4-photo .l4v-photo {
+  position: absolute;
+  left: 0;
+  top: 240px;
+  width: 412px;
+  height: 380px;
+  background: #222 center / cover no-repeat;
+}
+.scr-l4-photo .l4v-photo.zoom { left: -165px; top: 88px; width: 742px; height: 684px; }
+.scr-l4-photo .l4v-photo.crop { background-size: 200% 200%; }
+.scr-l4-photo .l4v-back-bg { position: absolute; left: 6px; top: 38px; width: 48px; height: 48px; }
+.scr-l4-photo .l4v-back { position: absolute; left: 16px; top: 48px; width: 28px; height: 28px; }
+.scr-l4-photo .l4v-tools { position: absolute; left: 262px; top: 38px; width: 144px; height: 48px; border-radius: 24px; background: #f1f1f3; }
+.scr-l4-photo .l4v-tool { position: absolute; top: 50px; width: 24px; height: 24px; }
+.scr-l4-photo .l4v-more { position: absolute; left: 368px; top: 48px; width: 28px; height: 28px; }
+.scr-l4-photo .l4v-thumb {
+  position: absolute;
+  top: 690px;
+  width: 54px;
+  height: 54px;
+  border-radius: 6px;
+  background: #ddd center / cover no-repeat;
+}
+.scr-l4-photo .l4v-actions { position: absolute; left: 43px; top: 764px; width: 326px; height: 56px; border-radius: 28px; background: #f1f1f3; }
+.scr-l4-photo .l4v-act { position: absolute; top: 780px; width: 24px; height: 24px; }
+
+/* ==================== Accueil : menu de l'appui long (Figma 339:15421) ==================== */
+.scr-home .l4-menu { position: absolute; left: 24px; top: 471px; width: 300px; height: 140px; color: #1e1715; }
+.scr-home .l4-menu-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 128px;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #eeedf0;
+}
+.scr-home .l4-menu-title {
+  position: absolute;
+  left: 0;
+  top: 15px;
+  width: 300px;
+  text-align: center;
+  font: 500 17px/21px var(--font-ui);
+}
+.scr-home .l4-menu-info { position: absolute; left: 258px; top: 14px; width: 22px; height: 22px; }
+.scr-home .l4-menu-actions { position: absolute; left: 0; top: 50px; width: 300px; height: 78px; background: #dedce1; }
+.scr-home .l4-menu-act { position: absolute; top: 0; width: 100px; height: 78px; }
+.scr-home .l4-menu-act img { position: absolute; left: 38px; top: 14px; width: 24px; height: 24px; }
+.scr-home .l4-menu-act p {
+  position: absolute;
+  left: 0;
+  top: 46px;
+  width: 100px;
+  text-align: center;
+  font: 400 13px/16px var(--font-ui);
+}
+.scr-home .l4-menu-pointe { position: absolute; left: 120px; top: 127.5px; width: 22px; height: 11px; }
+
+/* ==================== Accueil : mode édition (Figma 268:17382) ==================== */
+.scr-home.l4-edit .l4-hide,
+.scr-home.l4-edit .hm-page-home,
+.scr-home.l4-edit .hm-page-2 { visibility: hidden; }
+.scr-home .l4-edit-voile { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); }
+.scr-home .l4-edit-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.75); }
+.scr-home .l4-edit-pages { position: absolute; left: 174px; top: 733px; width: 64px; height: 14px; }
+/* Galerie soulevée : cadre 78 × 78, contour blanc 2,5 px, icône 66 × 66 au milieu */
+.scr-home .l4-lift {
+  position: absolute;
+  left: 116px;
+  top: 611px;
+  width: 78px;
+  height: 78px;
+  box-sizing: border-box;
+  border: 2.5px solid #fff;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.14);
+  opacity: 0;
+}
+.scr-home .l4-lift.lifted { opacity: 1; }
+.scr-home .l4-lift img { position: absolute; left: 3.5px; top: 3.5px; width: 66px; height: 66px; }
+
+/* ==================== Décor du tutoriel (couche tuto) ==================== */
+.l4-pastille { position: absolute; background: var(--orange); }
+.l4-tag {
+  position: absolute;
+  font: 700 16px/24px var(--font-tuto);
+  color: #fff;
+  white-space: nowrap;
+}
+.l4-abs { position: absolute; display: block; }

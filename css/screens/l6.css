@@ -1,0 +1,154 @@
+/* Leçon 6 — écrans propres à la leçon (classes préfixées l6-) :
+   volet des notifications (.scr-l6-volet), réglages rapides (.scr-l6-reglages, repris en leçon 7),
+   appli Messages (.scr-l6-messages). Positions Figma en px, repère 412 × 917. */
+
+/* ==================== En-tête commun des volets ==================== */
+.scr-l6-volet,
+.scr-l6-reglages { background: #e9e8ed; color: #1e1715; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.l6-head { position: absolute; left: 24px; top: 62px; display: flex; align-items: baseline; gap: 1px; white-space: nowrap; }
+.l6-clock { font: 500 44px/53px var(--font-ui); }
+.l6-date { position: relative; top: -2px; font: 400 20px/24px var(--font-ui); }
+
+/* ==================== Volet des notifications ==================== */
+.l6-card {
+  position: absolute;
+  left: 14px;
+  width: 384px;
+  height: 76px;
+  box-sizing: border-box;
+  padding: 14px 18px 14px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #fff;
+  border-radius: 38px;
+}
+.l6-card-ico {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l6-card-txt { flex: 0 0 252px; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.l6-card-head { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.l6-card-head b { font: 500 16px/19px var(--font-ui); }
+.l6-card-head i { font: 400 13px/16px var(--font-ui); font-style: normal; color: #8a827c; }
+.l6-card-msg { font: 400 15px/18px var(--font-ui); color: #6f6762; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.l6-card-more { flex: none; display: block; }
+
+/* La carte de Marie vient d'être effacée : les 3 autres remontent d'un cran */
+.l6-cards.is-cleared .l6-card { animation: l6-up 0.3s ease-out both; }
+@keyframes l6-up { from { transform: translateY(86px); } }
+/* « Effacer » touché : toutes les cartes partent vers la droite */
+.l6-cards.is-clearing .l6-card { animation: l6-out 0.5s ease-in forwards; }
+.l6-cards.is-clearing .l6-card:nth-child(2) { animation-delay: 0.06s; }
+.l6-cards.is-clearing .l6-card:nth-child(3) { animation-delay: 0.12s; }
+@keyframes l6-out { to { transform: translateX(440px); opacity: 0; } }
+
+.l6-pill {
+  position: absolute;
+  top: 800px;
+  height: 52px;
+  border-radius: 26px;
+  background: #dcdbe0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  font: 400 16px/19px var(--font-ui);
+}
+
+/* ==================== Réglages rapides ==================== */
+.l6-top { position: absolute; top: 74px; }
+
+.l6-pill2 { position: absolute; width: 185px; height: 80px; border-radius: 40px; background: #fff; overflow: hidden; }
+.l6-pill2-c {
+  position: absolute;
+  left: 10px;
+  top: 11px;
+  width: 58px;
+  height: 58px;
+  border-radius: 29px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l6-pill2-t { position: absolute; left: 80px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+.l6-pill2-t b { font: 500 17px/21px var(--font-ui); }
+.l6-pill2-t i { margin-top: 2px; font: 400 14px/17px var(--font-ui); font-style: normal; color: #6f6762; }
+
+.l6-quick { position: absolute; left: 14px; top: 226px; width: 384px; height: 176px; border-radius: 40px; background: #fff; }
+.l6-q {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 31px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l6-grab { position: absolute; left: 186px; top: 390px; width: 40px; height: 4px; border-radius: 2px; background: #c9c7cd; }
+
+.l6-bar { position: absolute; left: 14px; width: 296px; height: 72px; border-radius: 36px; background: #e6e5ea; overflow: hidden; }
+.l6-bar img { position: absolute; }
+.l6-bar-fill { position: absolute; left: 0; top: 0; height: 72px; border-radius: 36px; background: #3e82f7; }
+/* Barre de lumière : le moteur la déplace (data-part="knob") ; on garde sa place et on l'allonge de --d */
+.l6-bri { width: calc(var(--w, 96px) + var(--d, 0) * 1px); transform: none !important; transition: width 0.24s ease-out; }
+#stage:has(> #tuto.dragging) .l6-bri { transition: none; }
+
+.l6-sq {
+  position: absolute;
+  left: 326px;
+  width: 72px;
+  height: 72px;
+  box-sizing: border-box;
+  border-radius: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l6-sq-line { border: 2px solid #c9c7cd; }
+
+.l6-music { position: absolute; left: 14px; top: 586px; width: 384px; height: 80px; border-radius: 40px; background: #fff; overflow: hidden; }
+.l6-music img { position: absolute; }
+.l6-music-t { position: absolute; left: 70px; top: 29px; white-space: nowrap; font: 500 18px/22px var(--font-ui); }
+
+/* ==================== Appli Messages (conversation avec Marie) ==================== */
+.scr-l6-messages { background: #fff; color: #1e1715; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.scr-l6-messages > * { position: absolute; margin: 0; white-space: nowrap; }
+.l6m-back { left: 18px; top: 56px; font: 400 34px/41px var(--font-ui); }
+.l6m-photo { left: 48px; top: 60px; }
+.l6m-initial { left: 48px; top: 70px; width: 44px; text-align: center; font: 600 20px/24px var(--font-ui); color: #fff; }
+.l6m-name { left: 104px; top: 58px; font: 600 22px/27px var(--font-ui); }
+.l6m-num { left: 104px; top: 86px; font: 400 14px/17px var(--font-ui); color: #5a4f4a; }
+.l6m-day { left: 0; top: 140px; width: 412px; text-align: center; font: 400 14px/17px var(--font-ui); color: #5a4f4a; }
+.l6m-bubble {
+  left: 16px;
+  top: 176px;
+  width: 328px;
+  height: 52px;
+  box-sizing: border-box;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: #fff;
+  font: 400 20px/24px var(--font-ui);
+}
+.l6m-time { left: 24px; top: 234px; font: 400 13px/16px var(--font-ui); color: #5a4f4a; }
+.l6m-input {
+  left: 16px;
+  top: 790px;
+  width: 380px;
+  height: 54px;
+  box-sizing: border-box;
+  padding-left: 20px;
+  border-radius: 27px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  font: 400 17px/21px var(--font-ui);
+  color: #5a4f4a;
+}

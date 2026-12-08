@@ -1,0 +1,80 @@
+/* Leçon 7 — écrans propres à la leçon (classes préfixées l7-) :
+   menu marche / arrêt (.scr-l6-reglages + .l7-dim et boutons), confirmation, clavier d'urgence (.scr-l7-urgence).
+   Positions Figma en px, repère 412 × 917. */
+
+/* ==================== Menu marche / arrêt ==================== */
+.l7-dim { position: absolute; inset: 0; background: rgba(1, 1, 2, 0.82); }
+.l7-btn {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l7-label {
+  position: absolute;
+  width: 200px;
+  text-align: center;
+  white-space: nowrap;
+  font: 700 18px/22px var(--font-ui);
+  color: #fff;
+}
+
+/* Confirmation : un seul gros rond */
+.l7-big {
+  position: absolute;
+  left: 136px;
+  top: 330px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: #eaeaea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.l7-big-label,
+.l7-big-sub { position: absolute; width: 300px; text-align: center; white-space: nowrap; }
+.l7-big-label { top: 490px; font: 700 20px/24px var(--font-ui); color: #fff; }
+.l7-big-sub { top: 522px; font: 400 15px/18px var(--font-ui); color: #c9c2bb; }
+
+/* ==================== Appel d'urgence ==================== */
+.scr-l7-urgence { background: #f1f1f3; color: #1e1715; font-family: var(--font-ui); -webkit-font-smoothing: antialiased; }
+.scr-l7-urgence > * { position: absolute; margin: 0; white-space: nowrap; }
+.l7u-title { left: 134px; top: 52px; font: 500 20px/24px var(--font-ui); color: #d93326; }
+.l7u-num { left: 177px; top: 92px; font: 400 34px/41px var(--font-ui); }
+.l7u-del { left: 352px; top: 100px; }
+.l7u-key { width: 76px; height: 76px; border-radius: 50%; background: #eaeaea; }
+.l7u-key b,
+.l7u-key i { position: absolute; left: 0; right: 0; text-align: center; font-style: normal; }
+.l7u-key b { top: 14px; font: 400 30px/36px var(--font-ui); }
+.l7u-key i { top: 50px; font: 400 11px/13px var(--font-ui); color: #5a4f4a; }
+.l7u-call {
+  left: 166px;
+  top: 640px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #3dbe6e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==================== Tutoriel ==================== */
+/* Pastille « 3 s » près du bouton du côté (étape « Rallumer ») */
+.l7-pastille {
+  position: absolute;
+  width: 42px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--orange, #fd4d1b);
+  color: #fff;
+  text-align: center;
+  font: 700 16px/32px var(--font-tuto);
+}
+/* Appui long sur le bouton du côté (écran éteint partagé) : le bouton s'enfonce un peu */
+.scr-off .off-power { transition: transform 0.15s ease-out; }
+.scr-off .off-power.holding { transform: translateX(-3px); }

@@ -1,0 +1,52 @@
+/* Leçon 11 — écrans propres à la leçon (classes préfixées l11-)
+   Paramètres > Écran (.scr-l11-ecran, .dark = mode sombre) et fin « Terminer ».
+   Positions Figma en px, repère 412 × 917. */
+
+.scr-l11-ecran {
+  --carte: #fff;
+  --sep: #ececee;
+  --piste: #e6e5ea;
+  --tert: #78706a;
+  background: #f1f1f3;
+  color: #1e1715;
+  font-family: var(--font-ui);
+}
+.scr-l11-ecran.dark {
+  --carte: #16151a;
+  --sep: #2d2d31;
+  --piste: #3a393e;
+  --tert: #9a999e;
+  background: #010101;
+  color: #fefefe;
+}
+.scr-l11-ecran .l11-t { position: absolute; margin: 0; white-space: nowrap; font: 400 18px/22px var(--font-ui); }
+.scr-l11-ecran img { position: absolute; display: block; max-width: none; }
+
+.scr-l11-ecran .l11-retour { left: 16px; top: 48px; width: 28px; height: 28px; }
+.scr-l11-ecran .l11-title { left: 56px; top: 46px; font: 500 26px/31px var(--font-ui); }
+
+/* Cartes et séparateurs */
+.scr-l11-ecran .l11-carte { position: absolute; left: 12px; width: 388px; border-radius: 26px; background: var(--carte); }
+.scr-l11-ecran .l11-sep { position: absolute; left: 28px; width: 356px; height: 1px; background: var(--sep); }
+.scr-l11-ecran .l11-sepv { position: absolute; left: 324px; top: 708px; width: 1px; height: 36px; background: var(--sep); }
+.scr-l11-ecran .l11-row { left: 30px; }
+.scr-l11-ecran .l11-val { left: 30px; font: 400 14px/17px var(--font-ui); color: #3e82f7; }
+.scr-l11-ecran .l11-sub { left: 30px; font: 400 14px/17px var(--font-ui); color: var(--tert); }
+
+/* Choix Clair / Sombre */
+.scr-l11-ecran .l11-apercu { top: 120px; width: 90px; height: 176px; }
+.scr-l11-ecran .l11-choix { top: 306px; font: 400 17px/21px var(--font-ui); }
+.scr-l11-ecran .l11-radio { top: 337px; width: 22px; height: 22px; }
+.scr-l11-ecran .l11-point { top: 342px; width: 12px; height: 12px; }
+
+/* Luminosité */
+.scr-l11-ecran .l11-soleil { left: 34px; top: 509px; width: 12px; height: 12px; }
+.scr-l11-ecran .l11-rayon { width: 2.5px; height: 2.5px; }
+.scr-l11-ecran .l11-piste { position: absolute; left: 68px; top: 508px; width: 290px; height: 14px; border-radius: 7px; background: var(--piste); }
+.scr-l11-ecran .l11-niveau { position: absolute; left: 68px; top: 508px; width: 170px; height: 14px; border-radius: 7px; background: #3e82f7; }
+.scr-l11-ecran .l11-curseur { left: 226px; top: 503px; width: 24px; height: 24px; }
+
+/* Interrupteurs allumés */
+.scr-l11-ecran .l11-switch { position: absolute; left: 340px; width: 44px; height: 26px; border-radius: 13px; background: #3e82f7; }
+.scr-l11-ecran .l11-bouton { left: 361px; width: 20px; height: 20px; }
+

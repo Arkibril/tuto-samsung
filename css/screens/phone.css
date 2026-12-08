@@ -1,0 +1,87 @@
+/* Écrans « système » du téléphone : écran verrouillé */
+
+.scr-lock { background: #1b1b2b; color: #fff; }
+.lock-bg {
+  position: absolute;
+  inset: 0;
+  background: url("../../assets/img/lock-wallpaper.jpg") center / cover no-repeat;
+}
+.lock-clock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 110px;
+  text-align: center;
+  font: 400 96px/116px var(--font-ui);
+  letter-spacing: -1px;
+  font-variant-numeric: lining-nums proportional-nums;
+}
+.lock-date {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 232px;
+  text-align: center;
+  font: 400 18px/24px var(--font-ui);
+}
+.lock-notif {
+  position: absolute;
+  left: 20px;
+  width: 372px;
+  height: 74px;
+  border-radius: 22px;
+  background: rgba(252, 252, 255, 0.92);
+}
+.lock-notif-icon { position: absolute; left: 16px; top: 17px; width: 40px; height: 40px; }
+.lock-notif-app {
+  position: absolute;
+  left: 70px;
+  top: 14px;
+  font: 500 15px/20px var(--font-ui);
+  color: #1e1715;
+}
+.lock-notif-txt {
+  position: absolute;
+  left: 70px;
+  top: 38px;
+  font: 400 14px/20px var(--font-ui);
+  color: #5a4f4a;
+}
+/* Icône Agenda (date du jour) */
+.agenda { overflow: hidden; }
+.agenda .ag-bg { position: absolute; left: 0; top: 0; width: 40px; height: 40px; }
+.agenda .ag-head { position: absolute; left: 0.571px; top: 0; width: 38.857px; height: 15.429px; }
+.agenda .ag-int { position: absolute; left: 0; top: 0; width: 38.857px; height: 12.571px; }
+.agenda .ag-date { position: absolute; left: 9.14px; top: 9.71px; width: 20.571px; height: 5.714px; }
+.agenda .ag-mon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2.29px;
+  text-align: center;
+  font: 600 8px/9px var(--font-ui);
+  text-transform: uppercase;
+  color: #fff;
+}
+.agenda .ag-day {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15px;
+  text-align: center;
+  font: 400 21.14px/24px var(--font-ui);
+  color: #000;
+}
+
+.lock-padlock { position: absolute; left: 194px; top: 760px; width: 24px; height: 24px; }
+.lock-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 800px;
+  text-align: center;
+  font: 400 14px/20px var(--font-ui);
+}
+.lock-shortcut { position: absolute; top: 790px; width: 56px; height: 56px; }
+.lock-shortcut .sc-bg { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
+.lock-shortcut .sc-ico { position: absolute; left: 16px; top: 16px; width: 24px; height: 24px; }
