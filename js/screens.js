@@ -53,7 +53,7 @@ export class ScreenHost {
     el.dataset.screen = name;
     el.innerHTML = mod.render(p);
     mod.mount?.(el, p);
-    return { el, mod, p, key: keyOf(name, p) };
+    return { el, mod, p, name, key: keyOf(name, p) };
   }
 
   /** Prépare l'écran suivant pour un glisser : « under » (sous l'écran actuel) ou hors champ
@@ -88,7 +88,8 @@ export class ScreenHost {
       return;
     }
     let next;
-    if (this.preview?.key === key) {
+    const dragged = this.preview?.key === key;
+    if (dragged) {
       next = this.preview;
       this.preview = null;
     } else {
@@ -101,10 +102,10 @@ export class ScreenHost {
     const val = (v) => (typeof v === 'function' ? v(next.p || {}) : v);
     setBarsTheme(val(next.mod.bars) || 'light', val(next.mod.navBg) || null);
     this.busy = true;
-    let [kind, dirName] = String(tr || 'NONE').split('-');
-    // Même écran, seul l'intérieur change (chiffre du code, grille de la galerie…) : pas de fondu de tout l'écran
-    if (old && old.mod === next.mod && kind === 'DISSOLVE') kind = 'NONE';
+    let [kind, dirName] = pick(old, next, tr, dragged);
     const v = VEC[dirName] || [0, 0];
+    let fadeMs = 260;
+    if (kind === 'FADE') [kind, fadeMs] = ['DISSOLVE', 180];
     try {
       if (!old || kind === 'NONE') {
         if (!next.el.isConnected) this.root.append(next.el);
@@ -120,11 +121,21 @@ export class ScreenHost {
       } else if (kind === 'SLIDE_OUT') {
         if (!next.el.isConnected) this.root.insertBefore(next.el, old.el);
         await animT(old.el, v[0] * W, v[1] * H);
-      } else {
-        // DISSOLVE / SMART_ANIMATE : fondu enchaîné
+      } else if (kind === 'ZOOM_IN') {
+        // ouvrir une appli depuis l'accueil : elle grandit en apparaissant (comme sur le téléphone)
         if (!next.el.isConnected) this.root.append(next.el);
         setT(next.el, 0, 0);
-        await next.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' }).finished.catch(() => {});
+        await next.el.animate([{ opacity: 0, transform: 'scale(.88)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: EASE }).finished.catch(() => {});
+      } else if (kind === 'ZOOM_OUT') {
+        // revenir à l'accueil : l'appli rétrécit et s'efface
+        if (!next.el.isConnected) this.root.insertBefore(next.el, old.el);
+        setT(next.el, 0, 0);
+        await old.el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(.88)' }], { duration: 280, easing: EASE, fill: 'forwards' }).finished.catch(() => {});
+      } else {
+        // DISSOLVE / FADE : fondu enchaîné, l'ancien écran reste dessous donc ce qui ne change pas ne bouge pas
+        if (!next.el.isConnected) this.root.append(next.el);
+        setT(next.el, 0, 0);
+        await next.el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: fadeMs, easing: 'ease-out' }).finished.catch(() => {});
       }
     } finally {
       old?.el.remove();
@@ -133,6 +144,21 @@ export class ScreenHost {
       tick();
     }
   }
+}
+
+/** Choisit la transition réelle. Un glissement n'est gardé que s'il suit un vrai geste du téléphone
+ *  (glisser vers le haut, tirer le volet, page suivante dans une appli). */
+function pick(old, next, tr, dragged) {
+  const [kind, dir] = String(tr || 'NONE').split('-');
+  if (!old || kind === 'NONE') return ['NONE'];
+  if (dragged) return [kind, dir]; // l'écran suit déjà le doigt
+  if (kind === 'BACK') return ['FADE']; // « Retour » de la bulle : on remet l'étape d'avant, sans rejouer un geste
+  if (old.mod === next.mod) return kind === 'PUSH' ? [kind, dir] : ['FADE']; // seul l'intérieur change (PUSH = photo suivante)
+  if (old.name === 'fin' || next.name === 'fin' || next.name === 'onboarding') return ['DISSOLVE'];
+  if ((old.name === 'home' || old.name === 'apps') && kind === 'SLIDE_IN' && dir === 'LEFT') return ['ZOOM_IN']; // ouvrir une appli
+  if (next.name === 'home' && kind === 'SLIDE_OUT' && dir === 'BOTTOM') return ['ZOOM_OUT'];
+  if (next.name === 'recents') return ['DISSOLVE']; // bouton « applis ouvertes » : pas de glissement plein écran
+  return [kind, dir];
 }
 
 function keyOf(name, p) {

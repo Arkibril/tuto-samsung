@@ -198,7 +198,7 @@ export class Tuto {
       btn.addEventListener('click', () => {
         if (this.busy || this.host.busy) return;
         const [to, tr] = b[btn.dataset.btn];
-        this.go(to, tr || 'DISSOLVE');
+        this.go(to, btn.dataset.btn === 'back' ? 'BACK' : tr || 'DISSOLVE');
       });
     });
     return el;
