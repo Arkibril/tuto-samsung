@@ -101,7 +101,9 @@ export class ScreenHost {
     const val = (v) => (typeof v === 'function' ? v(next.p || {}) : v);
     setBarsTheme(val(next.mod.bars) || 'light', val(next.mod.navBg) || null);
     this.busy = true;
-    const [kind, dirName] = String(tr || 'NONE').split('-');
+    let [kind, dirName] = String(tr || 'NONE').split('-');
+    // Même écran, seul l'intérieur change (chiffre du code, grille de la galerie…) : pas de fondu de tout l'écran
+    if (old && old.mod === next.mod && kind === 'DISSOLVE') kind = 'NONE';
     const v = VEC[dirName] || [0, 0];
     try {
       if (!old || kind === 'NONE') {

@@ -1,11 +1,11 @@
 /* Écrans de l'application d'apprentissage : accueil (Onboarding 1 à 6) et fin de leçon (« Bravo ! »)
    Figma : Onboarding 268:13824 … 268:14120, Fin 268:15035 / 268:18907 */
 
-/* Titres Figma « Titre 3 » : PubliFluor Droite Ouverte. Police installée sur le Mac (pas dans le projet) ;
-   ailleurs, le titre retombe sur Luciole. */
+/* Titres Figma « Titre 3 » : PubliFluor Droite Ouverte (licence CC4r, fichiers dans assets/fonts). */
 @font-face {
   font-family: "C2P PubliFluor Droite Ouverte";
-  src: local("PubliFluor Droite Ouverte"), local("PubliFluorDroiteOuverte"), local("PubliFluor-DroiteOuverte");
+  src: url("../../assets/fonts/PubliFluorDroiteOuverte.otf") format("opentype"), local("PubliFluor Droite Ouverte"), local("PubliFluorDroiteOuverte");
+  font-display: block;
   font-weight: 400;
   font-style: normal;
 }
@@ -80,6 +80,7 @@
 .scr-onboarding .ob-head { display: flex; flex-direction: column; gap: 8px; }
 .scr-onboarding .ob-title {
   font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  word-spacing: -4px; /* demandé : mots plus serrés que Figma (espace de 12 px → 8 px) */
   letter-spacing: -0.64px;
   text-transform: uppercase;
   color: #1e1715;
@@ -269,6 +270,7 @@
 }
 .scr-fin .fin-title {
   font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  word-spacing: -4px; /* demandé : mots plus serrés que Figma (espace de 12 px → 8 px) */
   letter-spacing: -0.64px;
   text-transform: uppercase;
   color: #a6492f;

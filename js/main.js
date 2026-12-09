@@ -68,5 +68,5 @@ addEventListener('dblclick', (e) => e.preventDefault());
 addEventListener('gesturestart', (e) => e.preventDefault());
 
 const first = decodeURIComponent(location.hash.slice(1));
-await document.fonts.load('700 24px Luciole').catch(() => {});
+await Promise.all([document.fonts.load('700 24px Luciole'), document.fonts.load('32px "C2P PubliFluor Droite Ouverte"')]).catch(() => {});
 await tuto.go(STEPS[first] ? first : START, 'NONE');
