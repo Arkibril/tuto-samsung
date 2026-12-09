@@ -1,5 +1,5 @@
 // Onboarding (Figma 268:13824 → 268:14120). Les écrans 1 à 5 sont l'appli elle-même : pas de bulle.
-const PASSER = { r: [307, 40, 93, 48], g: 'tap', go: 'l2.v', tr: 'DISSOLVE' };
+const PASSER = { r: [307, 40, 93, 48], g: 'tap', go: 'carte', tr: 'DISSOLVE' };
 const retour = (go) => ({ r: [12, 40, 125, 48], g: 'tap', go, tr: 'SLIDE_OUT-RIGHT' });
 const suite = (go) => ({ r: [24, 781, 364, 64], g: 'tap', go, tr: 'SLIDE_IN-LEFT' });
 
@@ -27,7 +27,7 @@ export default {
       why: 'C’est le geste le plus utilisé du téléphone.',
     },
     hand: { kind: 'tap', x: 298, y: 777 },
-    zones: [{ r: [24, 781, 364, 64], g: 'tap', go: 'l2.v', tr: 'DISSOLVE' }, retour('o5'), PASSER],
+    zones: [{ r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' }, retour('o5'), PASSER],
     hint: 'tap',
   },
 };

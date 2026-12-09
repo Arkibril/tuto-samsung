@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Scène : un téléphone de 412 × 917, mis à l'échelle en JS ---------- */
 #stage {
+  word-spacing: -0.12em; /* demandé : mots plus serrés dans toute l’appli (≈ 12 px → 8 px à 32 px), suit la taille du texte */
   position: absolute;
   left: 0;
   top: 0;

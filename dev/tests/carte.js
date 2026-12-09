@@ -4,6 +4,13 @@ export default async function (T, check) {
   const lvl = (n) => document.querySelector(`#screens .screen:last-child [data-level="${n}"]`);
   const state = (n) => ['done', 'now', 'locked'].find((s) => lvl(n)?.classList.contains(`cr-${s}`));
 
+  await T.step('o6');
+  await T.tap(206, 813);
+  check('fin de l’introduction → carte du parcours', T.id === 'carte', T.id);
+  await T.step('o2');
+  await T.tap(353, 64);
+  check('« Passer » → carte du parcours', T.id === 'carte', T.id);
+
   await T.step('carte');
   check('parcours vierge : leçon 1 ouverte, leçon 2 fermée', state(1) === 'now' && state(2) === 'locked', `${state(1)} ${state(2)}`);
   await T.tap(318, 704);
