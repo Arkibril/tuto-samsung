@@ -202,7 +202,7 @@ export default {
     // Variante Figma « 8 · Glisser – Photo suivante » : doigt à droite, main retournée (export l4-main-glisser.svg)
     hand: { kind: 'scroll', x: 218.5, y: 394, dx: -220, w: 128, h: 112, f: [55.5, 0], m: [['l4-main-glisser.svg', -31.38, 18.67, 125.41, 109.97]] },
     zones: [
-      { r: [0, 232, 404, 396], g: 'swipe', dir: 'left', drag: 'push', go: 'l4.next', tr: 'PUSH-LEFT' },
+      { r: [0, 232, 404, 396], g: 'swipe', dir: 'left', drag: 'part:zoom', fly: true, slideIn: true, go: 'l4.next', tr: 'NONE' } /* demandé : seule la photo change */,
       { r: APP_BACK, g: 'tap', go: 'l4.pinch', tr: 'SLIDE_OUT-RIGHT' },
     ],
     hint: 'left',
@@ -219,7 +219,7 @@ export default {
       back: ['l4.swipe', 'PUSH-RIGHT'],
       next: ['l4.back'],
     },
-    zones: [{ r: [0, 232, 412, 300], g: 'swipe', dir: 'right', drag: 'push', go: 'l4.swipe', tr: 'PUSH-RIGHT' }],
+    zones: [{ r: [0, 232, 412, 300], g: 'swipe', dir: 'right', drag: 'part:zoom', fly: true, slideIn: true, go: 'l4.swipe', tr: 'NONE' }],
     hint: 'next',
   },
   // 9 — Revenir en arrière : la flèche de la barre du bas
@@ -278,10 +278,17 @@ export default {
     screen: 'l4-home-menu',
     ov: 0.65,
     hole: ['r', 14, 461, 320, 250, 24],
-    bubble: holdBubble,
-    zones: [{ r: [0, 0, 412, 917], key: 'l4-menu', g: 'tap', go: 'l4.drag', tr: 'DISSOLVE' }],
-    auto: ['l4.drag', 2500, 'DISSOLVE'],
-    hint: 'tap',
+    // demandé : pas de passage seul ni « toucher n'importe où », un bouton « Suivant »
+    bubble: {
+      ...holdBubble,
+      box: [16, 113, 380, 336],
+      title: 'Des choix apparaissent',
+      text: 'Bravo ! Vous avez gardé le doigt appuyé : des choix sont apparus sur Galerie.',
+      back: ['l4.hold'],
+      next: ['l4.drag'],
+    },
+    zones: [],
+    hint: 'next',
   },
   // 12 — Déplacer : glisser-déposer Galerie jusqu'au rond en pointillés
   'l4.drag': {
@@ -298,8 +305,23 @@ export default {
     html: `<img class="l4-abs" src="${I}l4-trajet.svg" alt="" style="left:150px;top:556px;width:120px;height:60px">
       <svg class="l4-abs" style="left:226px;top:622px" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26.5" stroke="#fd4d1b" stroke-width="3" stroke-dasharray="6 5"/></svg>`,
     hand: { kind: 'drag', x: 118.5, y: 624, dx: 99, dy: 0, carry: ['l4-galerie-soulevee.svg', -2.5, -13, 78, 78] },
-    zones: [{ r: [116, 611, 78, 78], g: 'drag', part: 'galerie', hold: 500, target: [226, 622, 56, 56], to: [99, 0], go: 'l4.fin', tr: 'DISSOLVE' }],
+    zones: [{ r: [116, 611, 78, 78], g: 'drag', part: 'galerie', hold: 500, target: [226, 622, 56, 56], to: [99, 0], go: 'l4.range', tr: 'DISSOLVE' }],
     hint: 'drag',
+  },
+  // 12b — demandé : montrer que les deux applis ont échangé leur place, puis « Suivant »
+  'l4.range': {
+    screen: 'home',
+    p: { swap: true },
+    bubble: {
+      at: 'top', box: [16, 187, 380, 296],
+      title: 'C’est rangé !',
+      text: 'Bravo ! Galerie et Play Store ont échangé leur place.',
+      why: 'Mettre vos applis préférées où vous les trouvez facilement.',
+      back: ['l4.drag'],
+      next: ['l4.fin'],
+    },
+    zones: [],
+    hint: 'next',
   },
   'l4.fin': {
     screen: 'fin',

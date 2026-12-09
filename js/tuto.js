@@ -68,6 +68,8 @@ const PATTERN_GUIDE = `<svg class="tuto-dim tuto-guide" width="${W}" height="${H
   <path d="M288 589L304 600L288 611" stroke="#fd4d1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
+const PAUSE = 450; // ms entre un geste réussi et l'écran suivant
+
 export class Tuto {
   constructor({ stage, layer, toast, host, steps, onStep }) {
     Object.assign(this, { stage, layer, toastEl: toast, host, steps, onStep });
@@ -567,6 +569,16 @@ export class Tuto {
       this.busy = false;
     }
     if (z.g === 'trace') setTimeout(() => this.traceClear(), 300);
+    if (!(isSwipe(z) && ['screen', 'next', 'push'].includes(z.drag))) {
+      // demandé : laisser voir le résultat du geste avant l'écran suivant (sauf si l'écran suit déjà le doigt)
+      this.busy = true;
+      await new Promise((r) => setTimeout(r, PAUSE));
+      this.busy = false;
+    }
+    if (z.slideIn && el) {
+      const [ux, uy] = UNIT[dirOf(z)];
+      this.host.enter = { part: el.dataset.part, dx: -ux * W, dy: -uy * H };
+    }
     return this.go(z.go, z.tr);
   }
 

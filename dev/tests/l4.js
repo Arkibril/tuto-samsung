@@ -74,8 +74,11 @@ export default async function (T, check) {
   // 8 — glisser vers la gauche
   await T.swipe(120, 430, 330, 430);
   check('8 · glisser vers la droite → « vers la gauche »', T.id === 'l4.swipe' && T.toast().includes('vers la gauche'), T.toast());
+  const bar = () => document.querySelector('#screens .screen:last-child .l4v-tools')?.getBoundingClientRect().left;
+  const bar0 = bar();
   await T.swipe(330, 430, 100, 430);
   check('8 · glisser vers la gauche → photo suivante', T.id === 'l4.next', T.id);
+  check('8 · seule la photo change : le reste de l’écran ne bouge pas', document.querySelectorAll('#screens .screen').length === 1 && bar() === bar0, `${bar0} → ${bar()}`);
   await T.swipe(100, 430, 330, 430);
   check('8b · glisser vers la droite → photo précédente', T.id === 'l4.swipe', T.id);
   await T.swipe(330, 430, 100, 430);
@@ -101,10 +104,11 @@ export default async function (T, check) {
   check('11 · appui long (1,3 s) → menu de l’appli', T.id === 'l4.menu', T.id);
   check('11c · le menu « Galerie » est affiché', !!document.querySelector('#screens .l4-menu'));
   await T.sleep(2700); await T.idle();
-  check('11c · après 2,5 s → Déplacer', T.id === 'l4.drag', T.id);
-  await T.step('l4.menu');
+  check('11c · on attend 2,5 s → on reste (pas de passage seul)', T.id === 'l4.menu', T.id);
   await T.tap(206, 760);
-  check('11c · toucher l’écran → Déplacer', T.id === 'l4.drag', T.id);
+  check('11c · toucher l’écran → on reste', T.id === 'l4.menu', T.id);
+  await btn('next');
+  check('11c · Suivant → Déplacer', T.id === 'l4.drag', T.id);
 
   // 12 — glisser-déposer
   await T.dragTo(155, 650, 254, 650, 60);
@@ -118,7 +122,14 @@ export default async function (T, check) {
   for (const [x, y] of T.line(210, 650, 254, 650).slice(1)) { await T.sleep(20); T.fire('pointermove', x, y); }
   T.fire('pointerup', 254, 650); await T.sleep(60); await T.idle();
   check('12 · Galerie soulevée suit le doigt', lifted, lift?.style.transform);
-  check('12 · déposer sur le rond → Bravo', T.id === 'l4.fin', T.id);
+  check('12 · déposer sur le rond → « C’est rangé ! »', T.id === 'l4.range', T.id);
+  const gx = document.querySelector('#screens .screen:last-child [data-app="galerie"]')?.style.left;
+  const px = document.querySelector('#screens .screen:last-child [data-app="playstore"]')?.style.left;
+  check('12b · Galerie et Play Store ont échangé leur place', gx === '221px' && px === '122px', `${gx} ${px}`);
+  await T.sleep(1200); await T.idle();
+  check('12b · on reste sur « C’est rangé ! » sans toucher', T.id === 'l4.range', T.id);
+  await btn('next');
+  check('12b · Suivant → Bravo', T.id === 'l4.fin', T.id);
 
   // Fin
   await T.tap(206, 733);

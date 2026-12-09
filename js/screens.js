@@ -53,6 +53,12 @@ export class ScreenHost {
     el.dataset.screen = name;
     el.innerHTML = mod.render(p);
     mod.mount?.(el, p);
+    if (this.enter) {
+      // seule une partie de l'écran change (photo suivante) : elle arrive du côté opposé au geste
+      const { part, dx, dy } = this.enter;
+      this.enter = null;
+      el.querySelector(`[data-part="${part}"]`)?.animate([{ translate: `${dx}px ${dy}px` }, { translate: '0 0' }], { duration: 260, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
     return { el, mod, p, name, key: keyOf(name, p) };
   }
 

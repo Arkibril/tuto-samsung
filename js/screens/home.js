@@ -25,12 +25,23 @@ const DOCK = [
 
 export default {
   name: 'home',
+  mount(el, p = {}) {
+    if (!p.swap) return;
+    // on voit les deux applis glisser chacune à la place de l'autre
+    for (const [id, dx] of [['galerie', -99], ['playstore', 99]]) {
+      for (const n of el.querySelectorAll(`[data-app="${id}"], [data-label="${id}"]`)) {
+        n.animate([{ translate: `${dx}px 0` }, { translate: '0 0' }], { duration: 700, delay: 350, easing: 'cubic-bezier(.3,.7,.2,1)', fill: 'backwards' });
+      }
+    }
+  },
   bars: 'light',
   navBg: null,
-  render() {
+  render(p = {}) {
+    // p.swap : Galerie et Play Store ont échangé leur place (leçon 4, après le glisser-déposer)
+    const xOf = (a) => (p.swap && a.id === 'galerie' ? 221 : p.swap && a.id === 'playstore' ? 122 : a.x);
     const apps = APPS.map((a) => `
-      <img class="hm-app" data-app="${a.id}" src="${I}${a.src}" alt="" style="left:${a.x}px">
-      <p class="hm-label" style="left:${a.x - 16}px">${a.label}</p>`).join('');
+      <img class="hm-app" data-app="${a.id}" src="${I}${a.src}" alt="" style="left:${xOf(a)}px">
+      <p class="hm-label" data-label="${a.id}" style="left:${xOf(a) - 16}px">${a.label}</p>`).join('');
     const minis = MINIS.map(([src, x, y]) =>
       `<img src="${I}${src}" alt="" style="left:${x}px;top:${y}px">`).join('');
     const dock = DOCK.map((d) =>
