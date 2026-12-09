@@ -174,8 +174,8 @@ export default {
       back: ['l4.double'],
     },
     arrows: [
-      { r: [74, 470, 84, 84], color: '#FD4D1B', d: ['M78 6C54 30 30 54 6 78', 'M11.6 58.7998L6 77.9998L25.2 72.3998'] },
-      { r: [262, 282, 84, 84], color: '#FD4D1B', d: ['M6 78C30 54 54 30 78 6', 'M72.3998 25.2L77.9998 6L58.7998 11.6'] },
+      { r: [74, 470, 84, 84], color: '#fd744e', d: ['M78 6C54 30 30 54 6 78', 'M11.6 58.7998L6 77.9998L25.2 72.3998'] },
+      { r: [262, 282, 84, 84], color: '#fd744e', d: ['M6 78C30 54 54 30 78 6', 'M72.3998 25.2L77.9998 6L58.7998 11.6'] },
     ],
     html: contact(208, 345) + contact(146, 423),
     // main-pinch.svg = export Figma du groupe « Main – geste » avec son ombre (198,9 × 248,8, groupe en 20,47, 11,11)
@@ -303,7 +303,7 @@ export default {
       back: ['l4.hold'],
     },
     html: `<img class="l4-abs" src="${I}l4-trajet.svg" alt="" style="left:150px;top:556px;width:120px;height:60px">
-      <svg class="l4-abs" style="left:226px;top:622px" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26.5" stroke="#fd4d1b" stroke-width="3" stroke-dasharray="6 5"/></svg>`,
+      <svg class="l4-abs" style="left:226px;top:622px" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="26.5" stroke="#fd744e" stroke-width="3" stroke-dasharray="6 5"/></svg>`,
     hand: { kind: 'drag', x: 118.5, y: 624, dx: 99, dy: 0, carry: ['l4-galerie-soulevee.svg', -2.5, -13, 78, 78] },
     zones: [{ r: [116, 611, 78, 78], g: 'drag', part: 'galerie', hold: 500, target: [226, 622, 56, 56], to: [99, 0], go: 'l4.range', tr: 'DISSOLVE' }],
     hint: 'drag',

@@ -81,7 +81,7 @@ export default {
       why: 'Trouver la bonne personne, même si la liste est longue.',
       back: ['l5.contacts', 'SLIDE_OUT-RIGHT'],
     },
-    arrows: [{ r: [226, 184, 32, 197], color: '#FD4D1B', d: ['M15.6 191C15.6 129.333 15.6 67.6667 15.6 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
+    arrows: [{ r: [226, 184, 32, 197], color: '#fd744e', d: ['M15.6 191C15.6 129.333 15.6 67.6667 15.6 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
     hand: { kind: 'scroll', x: 264, y: 256, dy: -200 },
     // La liste suit le doigt (156 px au plus = décalage de l'état « défilé »)
     zones: [{ r: [8, 170, 396, 223], g: 'up', go: 'l5.name', tr: 'DISSOLVE', drag: 'part:scroll', max: -156, to: -156 }],
@@ -149,7 +149,7 @@ export default {
       text: 'Posez le doigt sur la grande image. Faites-la monter vers le haut. Elle disparaît.',
       back: ['l5.recents', 'SLIDE_OUT-BOTTOM'],
     },
-    arrows: [{ r: [190, 169, 32, 157], color: '#FD4D1B', d: ['M15.6001 151C15.6001 102.667 15.6001 54.3333 15.6001 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
+    arrows: [{ r: [190, 169, 32, 157], color: '#fd744e', d: ['M15.6001 151C15.6001 102.667 15.6001 54.3333 15.6001 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
     hand: { kind: 'swipe', x: 170, y: 268, dy: -200 },
     zones: [{ r: [76, 103, 260, 460], g: 'up', go: 'l5.home2', tr: 'DISSOLVE', drag: 'part:card' }],
     hint: 'up',

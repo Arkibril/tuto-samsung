@@ -303,7 +303,7 @@ const steps = {
       why: 'Trouver la bonne personne, même si la liste est longue.',
       back: ['l8.contacts'],
     },
-    arrows: [{ r: [226, 184, 32, 197], color: '#FD4D1B', d: ['M15.6 191C15.6 129.333 15.6 67.6667 15.6 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
+    arrows: [{ r: [226, 184, 32, 197], color: '#fd744e', d: ['M15.6 191C15.6 129.333 15.6 67.6667 15.6 6', 'M25.2 23.6L15.6 6L6 23.6'] }],
     hand: { kind: 'scroll', x: 264, y: 256, dy: -200 },
     zones: [{ r: [8, 170, 396, 223], g: 'up', go: 'l8.nom', tr: 'DISSOLVE', drag: 'part:scroll', max: -156, to: -156 }],
     hint: 'up',

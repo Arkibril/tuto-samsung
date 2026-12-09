@@ -21,10 +21,12 @@
 :root {
   --font-ui: "Inter", "Roboto", "SamsungOne", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-tuto: "Luciole", var(--font-ui);
-  --orange: #fd4d1b;
-  --orange-dark: #b8360f;
-  --ink: #1e1715;
-  --cream: #fff1ec;
+  /* Palette Design System P2 (Figma 481:12336) */
+  --orange: #fd744e;      /* Main Orange : contours, flèches, repères */
+  --orange-dark: #a6492f; /* Dark Orange : textes et fonds sous texte blanc (contraste 5,34) */
+  --ink: #190803;         /* Black */
+  --cream: #fff1ec;       /* Extra Light Orange */
+  --white: #f8f5f2;       /* White */
   --tuto-scale: 1; /* taille du texte des consignes (Onboarding 5) */
 }
 
@@ -174,7 +176,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute;
   left: 16px;
   width: 380px;
-  background: #fff;
+  background: var(--white);
   border-radius: 20px;
   padding: 16px 18px;
   display: flex;
@@ -188,7 +190,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   font-size: calc(24px * var(--tuto-scale));
   line-height: calc(32px * var(--tuto-scale));
-  color: var(--orange);
+  color: var(--orange-dark);
 }
 .bubble-text {
   font-size: calc(20px * var(--tuto-scale));
@@ -210,7 +212,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: relative;
   height: 53px;
   border-radius: 28px;
-  border: 2.5px solid var(--orange);
+  border: 2.5px solid var(--orange-dark);
   padding: 10px 20px;
   font: 700 20px/28px var(--font-tuto);
   display: flex;
@@ -221,8 +223,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: filter 0.12s, transform 0.12s;
 }
 .tbtn img { width: 26px; height: 26px; display: block; }
-.tbtn-back { background: #fff; color: var(--orange); }
-.tbtn-next { background: var(--orange); color: #fff; flex: 1; }
+.tbtn-back { background: var(--white); color: var(--orange-dark); }
+.tbtn-next { background: var(--orange-dark); color: #fff; flex: 1; }
 .tbtn.pressed { filter: brightness(0.9); transform: scale(0.97); }
 
 /* Zones tactiles (invisibles) */
@@ -244,7 +246,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   right: 24px;
   z-index: 40;
   background: #fff;
-  border: 2.5px solid var(--orange);
+  border: 2.5px solid var(--orange-dark);
   border-radius: 20px;
   padding: 12px 16px;
   font: 400 calc(18px * var(--tuto-scale)) / calc(26px * var(--tuto-scale)) var(--font-tuto);
@@ -293,6 +295,5 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Glisser-déposer : l'élément soulevé grossit un peu et projette une ombre */
 .screen .lifted { scale: 1.1; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35)); z-index: 5; transition: scale 0.15s ease-out; }
 
-/* demandé : textes Coup 2 Pouce (Luciole) plus serrés, comme les titres (lettres -0.02em ; espaces un tiers plus courts, même rapport que les titres -4px à 32px).
-   Pas sur le faux téléphone : sa police a des espaces étroits et les mots se colleraient. */
-#tuto, #toast, .scr-onboarding, .scr-fin, .scr-carte { letter-spacing: -0.02em; word-spacing: -0.1em; }
+/* Design System (styles de texte Figma) : Luciole sans interlettrage (0 %), titres PubliFluor à -2 % (règles des titres). */
+#tuto, #toast, .scr-onboarding, .scr-fin, .scr-carte { letter-spacing: 0; }

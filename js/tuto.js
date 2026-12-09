@@ -63,9 +63,9 @@ const VIDEO = `<div class="tuto-extra tuto-video">
 </div>`;
 
 const PATTERN_GUIDE = `<svg class="tuto-dim tuto-guide" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" fill="none">
-  <polyline points="106,400 106,600 300,600" stroke="#fd4d1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="106,400 106,600 300,600" stroke="#fd744e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   ${[[106, 400], [106, 500], [106, 600], [206, 600]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff"/>`).join('')}
-  <path d="M288 589L304 600L288 611" stroke="#fd4d1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M288 589L304 600L288 611" stroke="#fd744e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`;
 
 const PAUSE = 450; // ms entre un geste réussi et l'écran suivant

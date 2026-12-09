@@ -98,7 +98,7 @@ export default {
       why: 'Faire le ménage quand vous avez lu.',
       back: ['l6.ouvrir'],
     },
-    arrows: [{ r: [184, 154.4, 207, 32], color: '#FD4D1B', d: ['M6 15.6C71 15.6 136 15.6 201 15.6', 'M183.4 25.2L201 15.6L183.4 6'] }],
+    arrows: [{ r: [184, 154.4, 207, 32], color: '#fd744e', d: ['M6 15.6C71 15.6 136 15.6 201 15.6', 'M183.4 25.2L201 15.6L183.4 6'] }],
     hand: { kind: 'scroll', x: 214, y: 134, dx: 140, dy: 0 },
     // La carte de Marie suit le doigt puis s'envole ; les autres remontent (écran « cleared »)
     zones: [{ r: [0, 124, 412, 92], g: 'swipe', dir: 'right', go: 'l6.tout', tr: 'NONE', drag: 'part:notif', fly: true }],

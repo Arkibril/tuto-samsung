@@ -70,7 +70,7 @@
   width: 42px;
   height: 32px;
   border-radius: 16px;
-  background: var(--orange, #fd4d1b);
+  background: var(--orange-dark);
   color: #fff;
   text-align: center;
   font: 700 16px/32px var(--font-tuto);

@@ -13,7 +13,7 @@
 /* ================= Onboarding ================= */
 .scr-onboarding {
   background: #f8f5f2;
-  color: #1e1715;
+  color: #190803;
   font-family: var(--font-tuto);
 }
 .scr-onboarding button {
@@ -31,7 +31,7 @@
   top: 40px;
   width: 125px;
   height: 48px;
-  color: #1e1715;
+  color: #190803;
 }
 .scr-onboarding .ob-back img { position: absolute; left: 12.425px; top: 16.425px; width: 16px; height: 16px; }
 .scr-onboarding .ob-back span {
@@ -83,9 +83,9 @@
   word-spacing: -4px; /* demandé : mots plus serrés que Figma (espace de 12 px → 8 px) */
   letter-spacing: -0.64px;
   text-transform: uppercase;
-  color: #1e1715;
+  color: #190803;
 }
-.scr-onboarding .ob-body { font: 400 20px/32px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-body { font: 400 20px/32px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-body.ob-strong { font-weight: 700; color: #5a4f4a; }
 .scr-onboarding .ob-illus { width: 364px; height: 280px; border-radius: 24px; flex-shrink: 0; }
 
@@ -99,7 +99,7 @@
   overflow: hidden;
 }
 .scr-onboarding .ob-card-txt { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; }
-.scr-onboarding .ob-card-title { font: 700 20px/28px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-card-title { font: 700 20px/28px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-card-body { font: 400 20px/32px var(--font-tuto); color: #5a4f4a; }
 .scr-onboarding .ob-atout { gap: 12px; padding: 10px 16px 10px 10px; }
 .scr-onboarding .ob-atout .ob-card-txt { gap: 2px; }
@@ -122,9 +122,9 @@
 .scr-onboarding .ob-bulle-l2,
 .scr-onboarding .ob-bulle-l3 { position: absolute; left: 20px; }
 .scr-onboarding .ob-bulle-fond { left: 12px; top: 18px; width: 64px; height: 52px; border-radius: 10px; background: #fff; }
-.scr-onboarding .ob-bulle-l1 { top: 28px; width: 36px; height: 6px; border-radius: 3px; background: #fd4d1b; }
-.scr-onboarding .ob-bulle-l2 { top: 40px; width: 48px; height: 5px; border-radius: 2.5px; background: #1e1715; }
-.scr-onboarding .ob-bulle-l3 { top: 50px; width: 40px; height: 5px; border-radius: 2.5px; background: #1e1715; }
+.scr-onboarding .ob-bulle-l1 { top: 28px; width: 36px; height: 6px; border-radius: 3px; background: #fd744e; }
+.scr-onboarding .ob-bulle-l2 { top: 40px; width: 48px; height: 5px; border-radius: 2.5px; background: #190803; }
+.scr-onboarding .ob-bulle-l3 { top: 50px; width: 40px; height: 5px; border-radius: 2.5px; background: #190803; }
 
 /* Liste des 9 leçons (étape 3) */
 .scr-onboarding .ob-lessons {
@@ -147,10 +147,10 @@
   font: 700 15px/1 "Roboto", var(--font-ui);
   color: #fff;
 }
-.scr-onboarding .ob-lesson { flex: 1 0 0; min-width: 0; font: 400 20px/32px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-lesson { flex: 1 0 0; min-width: 0; font: 400 20px/32px var(--font-tuto); color: #190803; }
 
 /* Étape 5 : taille du texte + lecture à voix haute */
-.scr-onboarding .ob-label { font: 700 20px/28px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-label { font: 700 20px/28px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-choices { display: flex; flex-direction: column; gap: 16px; }
 .scr-onboarding .ob-opt {
   display: flex;
@@ -162,7 +162,7 @@
   border-radius: 16px;
   background: #fff;
   box-shadow: 0 2px 12px rgba(166, 77, 46, 0.12);
-  color: #1e1715;
+  color: #190803;
   overflow: hidden;
 }
 .scr-onboarding .ob-opt.on { border: 3px solid #a6492f; }
@@ -177,10 +177,10 @@
   gap: 6px;
   padding: 16px 20px;
   border-radius: 16px;
-  background: #fbede7;
+  background: #f8f5f2;
 }
 .scr-onboarding .ob-preview-cap { font: 400 16px/24px var(--font-tuto); color: #5a4f4a; }
-.scr-onboarding .ob-preview-txt { font: 700 20px/32px var(--font-tuto); color: #1e1715; }
+.scr-onboarding .ob-preview-txt { font: 700 20px/32px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-preview-normal .ob-preview-txt { font-size: 16px; line-height: 24px; }
 .scr-onboarding .ob-preview-tres-grand .ob-preview-txt { font-size: 24px; line-height: 32px; }
 
@@ -193,7 +193,7 @@
   padding: 0 16px 0 20px;
   border-radius: 16px;
   background: #fff;
-  color: #1e1715;
+  color: #190803;
 }
 .scr-onboarding .ob-voice-ico { width: 21px; height: 20px; margin: 4.2px 3.5px 3.8px; flex-shrink: 0; }
 .scr-onboarding .ob-voice-txt { font: 700 20px/32px var(--font-tuto); white-space: nowrap; }

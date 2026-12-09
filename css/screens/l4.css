@@ -129,7 +129,7 @@
 .scr-home .l4-lift img { position: absolute; left: 3.5px; top: 3.5px; width: 66px; height: 66px; }
 
 /* ==================== Décor du tutoriel (couche tuto) ==================== */
-.l4-pastille { position: absolute; background: var(--orange); }
+.l4-pastille { position: absolute; background: var(--orange-dark); }
 .l4-tag {
   position: absolute;
   font: 700 16px/24px var(--font-tuto);
