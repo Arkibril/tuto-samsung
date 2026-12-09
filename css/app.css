@@ -50,7 +50,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- Scène : un téléphone de 412 × 917, mis à l'échelle en JS ---------- */
 #stage {
-  word-spacing: -0.12em; /* demandé : mots plus serrés dans toute l’appli (≈ 12 px → 8 px à 32 px), suit la taille du texte */
   position: absolute;
   left: 0;
   top: 0;
@@ -293,3 +292,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* Glisser-déposer : l'élément soulevé grossit un peu et projette une ombre */
 .screen .lifted { scale: 1.1; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35)); z-index: 5; transition: scale 0.15s ease-out; }
+
+/* demandé : textes Coup 2 Pouce (Luciole) plus serrés, comme les titres (lettres -0.02em ; espaces un tiers plus courts, même rapport que les titres -4px à 32px).
+   Pas sur le faux téléphone : sa police a des espaces étroits et les mots se colleraient. */
+#tuto, #toast, .scr-onboarding, .scr-fin, .scr-carte { letter-spacing: -0.02em; word-spacing: -0.1em; }
