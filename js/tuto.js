@@ -102,7 +102,7 @@ export class Tuto {
     clearTimeout(this.dblT);
     this.dbl = null;
     const vis = this.layer.querySelector('.tuto-vis');
-    const fade = vis && this.id ? vis.animate([{ opacity: getComputedStyle(vis).opacity }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.catch(() => {}) : null;
+    const fade = vis && this.id && tr !== 'NONE' ? vis.animate([{ opacity: getComputedStyle(vis).opacity }, { opacity: 0 }], { duration: 140, fill: 'forwards' }).finished.catch(() => {}) : null;
     try {
       await Promise.all([fade, this.host.show(step.screen, this.params(step), tr)]);
     } catch (err) {
@@ -569,7 +569,7 @@ export class Tuto {
       this.busy = false;
     }
     if (z.g === 'trace') setTimeout(() => this.traceClear(), 300);
-    if (!(isSwipe(z) && ['screen', 'next', 'push'].includes(z.drag))) {
+    if (!(isSwipe(z) && ['screen', 'next', 'push'].includes(z.drag)) && !(z.key && z.tr === 'NONE')) { // touches de clavier : aucune attente
       // demandé : laisser voir le résultat du geste avant l'écran suivant (sauf si l'écran suit déjà le doigt)
       this.busy = true;
       await new Promise((r) => setTimeout(r, PAUSE));

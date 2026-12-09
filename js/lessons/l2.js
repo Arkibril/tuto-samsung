@@ -8,7 +8,7 @@ const KEYS = [['1', 0, 0], ['2', 1, 0], ['3', 2, 0], ['4', 0, 1], ['5', 1, 1], [
 function keypad({ digit, del, ok }) {
   return KEYS.map(([k, c, r]) => {
     const go = k === 'del' ? del : k === 'ok' ? ok : digit;
-    return go ? { r: [KX[c], KY[r], 100, 82], g: 'tap', key: k, go: `l2.${go}`, tr: 'DISSOLVE' } : null;
+    return go ? { r: [KX[c], KY[r], 100, 82], g: 'tap', key: k, go: `l2.${go}`, tr: 'NONE' } : null; // clavier : zéro latence
   }).filter(Boolean);
 }
 

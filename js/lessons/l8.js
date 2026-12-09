@@ -14,7 +14,7 @@ const typed = (n) => Array.from({ length: n }, (_, i) => digits[i] ?? FIGMA[i]).
 // Touches du clavier = « Zone touche » Figma (104 × 76) ; data-key sur la touche → effet appuyé
 const COL = [37, 154, 270];
 const KEYS = [['1', 0, 0], ['2', 1, 0], ['3', 2, 0], ['4', 0, 1], ['5', 1, 1], ['6', 2, 1], ['7', 0, 2], ['8', 1, 2], ['9', 2, 2], ['0', 1, 3]];
-const keyZones = (to) => KEYS.map(([k, c, r]) => ({ r: [COL[c], 322 + r * 80, 104, 76], g: 'tap', key: k, go: `${to}-${k}`, tr: 'DISSOLVE' }));
+const keyZones = (to) => KEYS.map(([k, c, r]) => ({ r: [COL[c], 322 + r * 80, 104, 76], g: 'tap', key: k, go: `${to}-${k}`, tr: 'NONE' })); // clavier : zéro latence
 
 const ARROW_DOWN = ['M15.6 6C15.6 22.6667 15.6 39.3333 15.6 56', 'M6 38.4L15.6 56L25.2 38.4'];
 const ARROW_UP = ['M15.6 142C15.6 96.6667 15.6 51.3333 15.6 6', 'M25.2 23.6L15.6 6L6 23.6'];
