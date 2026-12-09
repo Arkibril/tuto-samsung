@@ -27,7 +27,7 @@ export default {
       why: 'C’est le geste le plus utilisé du téléphone.',
     },
     hand: { kind: 'tap', x: 298, y: 777 },
-    zones: [{ r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' }, retour('o5'), PASSER],
+    zones: [{ r: [24, 781, 364, 64], g: 'tap', go: 'l2.v', tr: 'DISSOLVE' }, retour('o5'), PASSER],
     hint: 'tap',
   },
 };

@@ -95,11 +95,10 @@ function world(done) {
 const LOCK = '<path d="M-4.5 -1 V-4 A4.5 4.5 0 0 1 4.5 -4 V-1" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="-6.5" y="-1.5" width="13" height="9.5" rx="2" fill="#fff"/>';
 const CHECK = '<path d="M-5 0.5 L-1.5 4 L5.5 -3.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';
 
-function node(l, i, done, just) {
+function node(l, i, done, just, k) {
   const [x, y] = POS[i];
-  const isDone = done.includes(l.id);
-  const open = i === 0 || isDone || done.includes(LESSONS[i - 1].id);
-  const state = isDone ? 'done' : open ? 'now' : 'locked';
+  // k = nombre de leçons finies dans l'ordre : une seule leçon ouverte, toutes les suivantes fermées (même finies hors ordre)
+  const state = i < k ? 'done' : i === k ? 'now' : 'locked';
   const fresh = just && state === 'now' && LESSONS[i - 1]?.id === just; // vient de s'ouvrir
   const stamp = just === l.id; // vient d'être terminée
   const badge = state === 'done'
@@ -108,9 +107,9 @@ function node(l, i, done, just) {
       ? `<g class="cr-badge${fresh ? ' cr-unlock' : ''}" transform="translate(124 12)"><circle r="12" fill="#5a4f4a" stroke="#fff" stroke-width="2"/>${LOCK}</g>`
       : '';
   return `<div class="cr-lvl cr-${state}${fresh ? ' cr-fresh' : ''}" style="left:${x - 88}px;top:${y - 30}px"
-    data-level="${l.n}" data-start="${l.start}"${state === 'locked' ? ` data-locked="1" data-prev="${LESSONS[i - 1].n}" data-prev-title="${LESSONS[i - 1].title}"` : ''}
+    data-level="${l.n}" data-start="${l.start}"${state === 'locked' ? ` data-locked="1" data-prev="${LESSONS[k].n}" data-prev-title="${LESSONS[k].title}"` : ''}
     aria-label="Leçon ${l.n} : ${l.title}${state === 'locked' ? ' (fermée)' : state === 'done' ? ' (terminée)' : ''}">
-    ${state === 'now' ? '<span class="cr-here">À vous !</span>' : ''}
+    ${state === 'now' ? '<span class="cr-here">Touchez ici</span>' : ''}
     <svg class="cr-plat" width="176" height="72" viewBox="0 0 176 72">
       ${state === 'now' ? '<ellipse class="cr-glowring" cx="88" cy="34" rx="58" ry="38" fill="url(#cr-glow)"/>' : ''}
       <ellipse class="cr-side" cx="88" cy="39" rx="40" ry="26"/>
@@ -130,7 +129,8 @@ export default {
   navBg: '#f8f5f2',
   render(p = {}) {
     const done = p.done || [];
-    const n = LESSONS.filter((l) => done.includes(l.id)).length;
+    let n = LESSONS.findIndex((l) => !done.includes(l.id));
+    if (n < 0) n = LESSONS.length;
     return `<div class="scr scr-carte">
       ${world(done)}
       <div class="cr-head">
@@ -140,7 +140,7 @@ export default {
           <span>${n === LESSONS.length ? 'Tout est fini, bravo !' : `${n} leçon${n > 1 ? 's' : ''} sur ${LESSONS.length}`}</span>
         </div>
       </div>
-      ${LESSONS.map((l, i) => node(l, i, done, p.just)).join('')}
+      ${LESSONS.map((l, i) => node(l, i, done, p.just, n)).join('')}
     </div>`;
   },
 };

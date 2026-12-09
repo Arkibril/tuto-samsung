@@ -6,7 +6,7 @@ export default async function (T, check) {
 
   await T.step('o6');
   await T.tap(206, 813);
-  check('fin de l’introduction → carte du parcours', T.id === 'carte', T.id);
+  check('« Commencer la leçon » → leçon 1', T.id === 'l2.v', T.id);
   await T.step('o2');
   await T.tap(353, 64);
   check('« Passer » → carte du parcours', T.id === 'carte', T.id);
@@ -15,6 +15,16 @@ export default async function (T, check) {
   check('parcours vierge : leçon 1 ouverte, leçon 2 fermée', state(1) === 'now' && state(2) === 'locked', `${state(1)} ${state(2)}`);
   await T.tap(318, 704);
   check('toucher la leçon 2 fermée → message, on reste', T.id === 'carte' && T.toast().includes('Terminez d’abord la leçon 1'), T.toast());
+
+  const locked = () => [2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => state(n) !== 'locked');
+  check('les leçons 2 à 10 sont toutes fermées', locked().length === 0, locked().join(','));
+  check('« Touchez ici » sur la leçon 1', lvl(1)?.querySelector('.cr-here')?.textContent === 'Touchez ici', lvl(1)?.textContent);
+
+  localStorage.setItem('c2p-tuto-parcours', '[2,4,5]');
+  await T.step('carte');
+  const st = [1, 2, 3, 4, 5, 6].map(state).join(' ');
+  check('leçons finies hors ordre : seule la leçon 2 est ouverte, le reste fermé', st === 'done now locked locked locked locked', st);
+  localStorage.removeItem('c2p-tuto-parcours');
 
   await T.step('l2.fin');
   await T.tap(206, 813);
