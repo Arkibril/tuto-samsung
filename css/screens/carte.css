@@ -14,28 +14,28 @@
 .cr-prog { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
 .cr-bar { width: 120px; height: 12px; border-radius: 6px; background: #fec7b8; overflow: hidden; }
 .cr-bar i { display: block; height: 100%; border-radius: 6px; background: #a6492f; }
-.cr-prog span { font: 700 18px/24px var(--font-tuto); color: #190803; white-space: nowrap; }
+.cr-prog span { font: 700 18px/24px var(--font-tuto); color: #1e1715; white-space: nowrap; }
 
 /* Une leçon : plateforme ronde numérotée + panneau avec son nom (zone de toucher : tout le bloc) */
 .cr-lvl { position: absolute; width: 176px; height: 106px; }
 .cr-lvl.cr-now { z-index: 1; } /* son « À vous ! » passe devant le panneau voisin */
 .cr-plat { position: absolute; left: 0; top: 0; overflow: visible; transform-origin: 88px 31px; transition: transform 0.12s ease-out; }
 .cr-lvl.pressed .cr-plat { transform: translateY(3px) scale(0.96); }
-.cr-side { fill: #aa9af4; }
-.cr-top { fill: #eae6fc; }
-.cr-inner { fill: #f8f5f2; }
-.cr-num { font: 400 30px/1 "C2P PubliFluor Droite Ouverte", var(--font-tuto); fill: #190188; text-anchor: middle; dominant-baseline: central; }
+.cr-side { fill: #a69c95; }
+.cr-top { fill: #c9c2bb; }
+.cr-inner { fill: #d9d2cc; }
+.cr-num { font: 400 30px/1 "C2P PubliFluor Droite Ouverte", var(--font-tuto); fill: #5a4f4a; text-anchor: middle; dominant-baseline: central; }
 
-.cr-done .cr-side { fill: #145929; }
-.cr-done .cr-top { fill: #dbf5df; }
-.cr-done .cr-inner { fill: #f8f5f2; }
-.cr-done .cr-num { fill: #145929; }
+.cr-done .cr-side { fill: #7d3522; }
+.cr-done .cr-top { fill: #a6492f; }
+.cr-done .cr-inner { fill: #c0603f; }
+.cr-done .cr-num { fill: #fff; }
 
-.cr-now .cr-side { fill: #a6492f; }
-.cr-now .cr-top { fill: #fd744e; }
-.cr-now .cr-inner { fill: #fec7b8; }
+.cr-now .cr-side { fill: #b8360f; }
+.cr-now .cr-top { fill: #fd4d1b; }
+.cr-now .cr-inner { fill: #fd744e; }
 .cr-now .cr-num { fill: #fff; }
-.cr-ring { fill: none; stroke: #fd744e; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: cr-ring 1.6s ease-out infinite; }
+.cr-ring { fill: none; stroke: #fd4d1b; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: cr-ring 1.6s ease-out infinite; }
 .cr-glowring { animation: cr-flicker 2.4s ease-in-out infinite; }
 
 .cr-name {
@@ -48,13 +48,13 @@
   padding: 5px 10px 6px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 2px 0 #fec7b8;
+  box-shadow: 0 2px 0 #c9c2bb;
   font: 700 16px/19px var(--font-tuto);
-  color: #190803;
+  color: #1e1715;
   text-align: center;
 }
-.cr-now .cr-name { box-shadow: 0 0 0 3px #fd744e; }
-.cr-locked .cr-name { background: #eae6fc; color: #190188; box-shadow: none; }
+.cr-now .cr-name { box-shadow: 0 0 0 3px #fd4d1b; }
+.cr-locked .cr-name { background: #fff; color: #5a4f4a; box-shadow: 0 0 0 1.5px #c9c2bb; }
 
 /* « À vous ! » au-dessus de la leçon à faire */
 .cr-here {
@@ -64,11 +64,11 @@
   translate: -50% 0;
   padding: 3px 12px 4px;
   border-radius: 14px;
-  background: #a6492f;
+  background: #fd4d1b;
   color: #fff;
   font: 700 16px/20px var(--font-tuto);
   white-space: nowrap;
-  box-shadow: 0 2px 0 #4f1e10;
+  box-shadow: 0 2px 0 #b8360f;
   animation: cr-bob 1.2s ease-in-out infinite alternate;
 }
 .cr-here::after {
@@ -79,7 +79,7 @@
   margin-left: -7px;
   border: 7px solid transparent;
   border-bottom: 0;
-  border-top-color: #a6492f;
+  border-top-color: #fd4d1b;
 }
 
 /* Leçon fermée qu'on touche : elle tremble */

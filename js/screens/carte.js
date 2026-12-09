@@ -20,39 +20,39 @@ function road(pts) {
 }
 
 const tree = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="0" cy="22" rx="16" ry="5" fill="#145929" opacity=".15"/>
-  <rect x="-3" y="6" width="6" height="16" rx="2" fill="#4f1e10"/>
-  <circle cx="-7" cy="2" r="11" fill="#145929"/><circle cx="7" cy="0" r="12" fill="#145929"/>
-  <circle cx="0" cy="-9" r="12" fill="#145929" opacity=".8"/><circle cx="-3" cy="-13" r="5" fill="#dbf5df" opacity=".5"/>
+  <ellipse cx="0" cy="22" rx="16" ry="5" fill="#5a4f4a" opacity=".18"/>
+  <rect x="-3" y="6" width="6" height="16" rx="2" fill="#5a4f4a"/>
+  <circle cx="-7" cy="2" r="11" fill="#a6492f"/><circle cx="7" cy="0" r="12" fill="#c0603f"/>
+  <circle cx="0" cy="-9" r="12" fill="#d8734f"/><circle cx="-3" cy="-13" r="5" fill="#fd744e" opacity=".8"/>
 </g>`;
 
 const bush = (x, y) => `<g transform="translate(${x} ${y})">
-  <circle cx="-6" cy="0" r="7" fill="#145929"/><circle cx="5" cy="-1" r="8" fill="#145929" opacity=".8"/><circle cx="0" cy="-5" r="6" fill="#dbf5df" opacity=".6"/>
+  <circle cx="-6" cy="0" r="7" fill="#fd744e"/><circle cx="5" cy="-1" r="8" fill="#f79a7a"/><circle cx="0" cy="-5" r="6" fill="#fec7b8"/>
 </g>`;
 
 const lantern = (x, y) => `<g transform="translate(${x} ${y})">
   <circle cx="0" cy="-8" r="22" fill="url(#cr-glow)" class="cr-flicker"/>
-  <rect x="-1.5" y="-4" width="3" height="16" fill="#4f1e10"/>
-  <rect x="-5" y="-14" width="10" height="11" rx="2" fill="#fd744e" stroke="#4f1e10" stroke-width="1.5"/>
-  <path d="M-6 -14 L0 -19 L6 -14 Z" fill="#4f1e10"/>
+  <rect x="-1.5" y="-4" width="3" height="16" fill="#2a1630"/>
+  <rect x="-5" y="-14" width="10" height="11" rx="2" fill="#fd4d1b" stroke="#5a4f4a" stroke-width="1.5"/>
+  <path d="M-6 -14 L0 -19 L6 -14 Z" fill="#5a4f4a"/>
 </g>`;
 
 const house = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">
-  <ellipse cx="0" cy="18" rx="30" ry="6" fill="#4f1e10" opacity=".15"/>
-  <rect x="-20" y="-6" width="40" height="24" fill="#fff1ec" stroke="#fec7b8"/>
+  <ellipse cx="0" cy="18" rx="30" ry="6" fill="#1a0d22" opacity=".5"/>
+  <rect x="-20" y="-6" width="40" height="24" fill="#fff1ec" stroke="#c9c2bb"/>
   <rect x="-20" y="-6" width="40" height="5" fill="#fae8e4"/>
-  <path d="M-25 -4 L0 -26 L25 -4 Z" fill="#a6492f"/><path d="M-25 -4 L0 -26 L0 -4 Z" fill="#4f1e10"/>
-  <rect x="-13" y="2" width="9" height="8" rx="1" fill="#fd744e"/><rect x="4" y="2" width="9" height="16" rx="1" fill="#4f1e10"/>
+  <path d="M-25 -4 L0 -26 L25 -4 Z" fill="#a6492f"/><path d="M-25 -4 L0 -26 L0 -4 Z" fill="#7d3522"/>
+  <rect x="-13" y="2" width="9" height="8" rx="1" fill="#fd4d1b"/><rect x="4" y="2" width="9" height="16" rx="1" fill="#5a4f4a"/>
   <circle cx="-8.5" cy="6" r="14" fill="url(#cr-glow)" opacity=".6"/>
 </g>`;
 
 /** Arrivée : coupe sur un socle ; elle s'allume quand tout est fini. */
 const goal = (lit) => `<g transform="translate(${GOAL[0]} ${GOAL[1]})" class="${lit ? 'cr-goal-lit' : ''}">
   <circle cx="0" cy="-6" r="34" fill="url(#cr-glow)" opacity="${lit ? 1 : 0.35}"/>
-  <ellipse cx="0" cy="14" rx="26" ry="9" fill="#aa9af4"/><ellipse cx="0" cy="10" rx="26" ry="9" fill="#eae6fc"/>
-  <rect x="-4" y="-4" width="8" height="12" fill="${lit ? '#a6492f' : '#aa9af4'}"/>
-  <path d="M-14 -24 H14 V-16 C14 -6 6 -2 0 -2 C-6 -2 -14 -6 -14 -16 Z" fill="${lit ? '#fd744e' : '#aa9af4'}"/>
-  <path d="M-14 -20 C-22 -20 -22 -10 -12 -9 M14 -20 C22 -20 22 -10 12 -9" fill="none" stroke="${lit ? '#fd744e' : '#aa9af4'}" stroke-width="3"/>
+  <ellipse cx="0" cy="14" rx="26" ry="9" fill="#a69c95"/><ellipse cx="0" cy="10" rx="26" ry="9" fill="#c9c2bb"/>
+  <rect x="-4" y="-4" width="8" height="12" fill="${lit ? '#a6492f' : '#a69c95'}"/>
+  <path d="M-14 -24 H14 V-16 C14 -6 6 -2 0 -2 C-6 -2 -14 -6 -14 -16 Z" fill="${lit ? '#fd4d1b' : '#c9c2bb'}"/>
+  <path d="M-14 -20 C-22 -20 -22 -10 -12 -9 M14 -20 C22 -20 22 -10 12 -9" fill="none" stroke="${lit ? '#fd4d1b' : '#c9c2bb'}" stroke-width="3"/>
   <path d="M0 -20 L2.4 -15.5 L7 -15 L3.5 -12 L4.4 -7.5 L0 -9.8 L-4.4 -7.5 L-3.5 -12 L-7 -15 L-2.4 -15.5 Z" fill="${lit ? '#fff1ec' : '#f8f5f2'}"/>
 </g>`;
 
@@ -64,25 +64,25 @@ function world(done) {
       <stop offset="0" stop-color="#f8f5f2"/><stop offset="1" stop-color="#f8f5f2"/>
     </linearGradient>
     <linearGradient id="cr-ground" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f8f5f2"/><stop offset="1" stop-color="#fae8e4"/>
+      <stop offset="0" stop-color="#fbede7"/><stop offset="1" stop-color="#fae8e4"/>
     </linearGradient>
-    <radialGradient id="cr-glow"><stop offset="0" stop-color="#fd744e" stop-opacity=".35"/><stop offset="1" stop-color="#fd744e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cr-glow"><stop offset="0" stop-color="#fd4d1b" stop-opacity=".35"/><stop offset="1" stop-color="#fd4d1b" stop-opacity="0"/></radialGradient>
     <radialGradient id="cr-patch"><stop offset="0" stop-color="#fec7b8" stop-opacity=".45"/><stop offset="1" stop-color="#fec7b8" stop-opacity="0"/></radialGradient>
   </defs>
   <rect width="412" height="917" fill="url(#cr-sky)"/>
   <path d="M0 150 C40 128 90 132 140 146 C190 160 230 128 290 132 C340 136 380 150 412 142 V917 H0 Z" fill="url(#cr-ground)"/>
   <path d="M0 150 C40 128 90 132 140 146 C190 160 230 128 290 132 C340 136 380 150 412 142" fill="none" stroke="#fec7b8" stroke-width="3"/>
   ${[[70, 300, 110], [330, 380, 120], [120, 560, 130], [300, 690, 120], [80, 820, 120], [340, 220, 100]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#cr-patch)"/>`).join('')}
-  <path class="cr-river" d="M-10 594 L150 594 C185 594 190 565 206 545 C222 525 235 527 262 527 L422 527" fill="none" stroke="#aa9af4" stroke-width="34"/>
-  <path d="M-10 594 L150 594 C185 594 190 565 206 545 C222 525 235 527 262 527 L422 527" fill="none" stroke="#eae6fc" stroke-width="26"/>
+  <path class="cr-river" d="M-10 594 L150 594 C185 594 190 565 206 545 C222 525 235 527 262 527 L422 527" fill="none" stroke="#a69c95" stroke-width="34"/>
+  <path d="M-10 594 L150 594 C185 594 190 565 206 545 C222 525 235 527 262 527 L422 527" fill="none" stroke="#c9c2bb" stroke-width="26"/>
   <path d="${road([...POS, GOAL])}" fill="none" stroke="#a6492f" stroke-width="34" stroke-linecap="round" opacity=".12" transform="translate(0 4)"/>
   <path d="${road([...POS, GOAL])}" fill="none" stroke="#fd744e" stroke-width="32" stroke-linecap="round"/>
   <path d="${road([...POS, GOAL])}" fill="none" stroke="#fec7b8" stroke-width="26" stroke-linecap="round"/>
   <path d="${road([...POS, GOAL])}" fill="none" stroke="#fff1ec" stroke-width="14" stroke-dasharray="9 7" stroke-linecap="round" opacity=".7"/>
   <g transform="translate(204 541) rotate(30)">
-    <rect x="-36" y="-17" width="72" height="34" rx="3" fill="#4f1e10"/>
-    ${[-30, -20, -10, 0, 10, 20, 30].map((x) => `<rect x="${x - 4}" y="-16" width="8" height="32" fill="#a6492f" stroke="#4f1e10" stroke-width="1"/>`).join('')}
-    <rect x="-38" y="-21" width="76" height="5" rx="2" fill="#4f1e10"/><rect x="-38" y="16" width="76" height="5" rx="2" fill="#4f1e10"/>
+    <rect x="-36" y="-17" width="72" height="34" rx="3" fill="#7d3522"/>
+    ${[-30, -20, -10, 0, 10, 20, 30].map((x) => `<rect x="${x - 4}" y="-16" width="8" height="32" fill="#c0603f" stroke="#7d3522" stroke-width="1"/>`).join('')}
+    <rect x="-38" y="-21" width="76" height="5" rx="2" fill="#5a4f4a"/><rect x="-38" y="16" width="76" height="5" rx="2" fill="#5a4f4a"/>
   </g>
   ${goal(all)}
   ${house(392, 154, 0.7)}${house(352, 826)}
@@ -103,9 +103,9 @@ function node(l, i, done, just) {
   const fresh = just && state === 'now' && LESSONS[i - 1]?.id === just; // vient de s'ouvrir
   const stamp = just === l.id; // vient d'être terminée
   const badge = state === 'done'
-    ? `<g class="cr-badge${stamp ? ' cr-pop' : ''}" transform="translate(124 12)"><circle r="12" fill="#145929" stroke="#fff" stroke-width="2"/>${CHECK}</g>`
+    ? `<g class="cr-badge${stamp ? ' cr-pop' : ''}" transform="translate(124 12)"><circle r="12" fill="#1e1715" stroke="#fff" stroke-width="2"/>${CHECK}</g>`
     : state === 'locked' || fresh
-      ? `<g class="cr-badge${fresh ? ' cr-unlock' : ''}" transform="translate(124 12)"><circle r="12" fill="#190188" stroke="#fff" stroke-width="2"/>${LOCK}</g>`
+      ? `<g class="cr-badge${fresh ? ' cr-unlock' : ''}" transform="translate(124 12)"><circle r="12" fill="#5a4f4a" stroke="#fff" stroke-width="2"/>${LOCK}</g>`
       : '';
   return `<div class="cr-lvl cr-${state}${fresh ? ' cr-fresh' : ''}" style="left:${x - 88}px;top:${y - 30}px"
     data-level="${l.n}" data-start="${l.start}"${state === 'locked' ? ` data-locked="1" data-prev="${LESSONS[i - 1].n}" data-prev-title="${LESSONS[i - 1].title}"` : ''}
