@@ -38,5 +38,5 @@ export default async function (T, check) {
   for (let i = 0; i < 4; i++) await btn('next');
   check('de nouveau à la 5e étape', T.id === 'l3.nav', T.id);
   await btn('next');
-  check('dernier Suivant → leçon 4', T.id === 'l4.intro' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
+  check('dernier Suivant → carte du parcours', T.id === 'carte', T.id);
 }

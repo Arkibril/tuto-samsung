@@ -97,5 +97,5 @@ export default async function (T, check) {
   check('fin : Recommencer → l7.intro', T.id === 'l7.intro', T.id);
   await T.step('l7.fin');
   await T.tap(206, 813);
-  check('fin : Leçon suivante → l8.intro', T.id === 'l8.intro' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
+  check('fin : Leçon suivante → carte du parcours', T.id === 'carte' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
 }

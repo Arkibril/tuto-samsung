@@ -11,5 +11,5 @@ export default async function (T, check) {
   check('faire défiler la liste', T.id === 'l5.name', T.id);
   await T.step('l5.fin');
   await T.tap(206, 813);
-  check('Leçon suivante → leçon 6', T.id === 'l6.intro' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
+  check('Leçon suivante → carte du parcours', T.id === 'carte' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
 }

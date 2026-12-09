@@ -178,7 +178,7 @@ export default {
     p: { lesson: 2 },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l2.v', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l3.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

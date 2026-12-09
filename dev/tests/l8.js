@@ -118,5 +118,5 @@ export default async function (T, check) {
   check('recommencer : le numéro repart de zéro', num() === '', `« ${num()} »`);
   await T.step('l8.fin');
   await T.tap(206, 813);
-  check('Leçon suivante → leçon 9', T.id === 'l9.intro' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
+  check('Leçon suivante → carte du parcours', T.id === 'carte' || T.toast().includes('bientôt'), `${T.id} ${T.toast()}`);
 }

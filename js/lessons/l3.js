@@ -48,6 +48,6 @@ export default {
     'Les 3 boutons du bas',
     'Ils servent à revenir en arrière ou à l’accueil. Nous les verrons plus tard.',
     'Ne jamais rester perdu.',
-    ['l3.dock'], ['l4.intro'],
+    ['l3.dock'], ['carte'],
   ),
 };

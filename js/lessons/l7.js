@@ -249,7 +249,7 @@ export default {
     p: { lesson: 7, text: 'Vous savez maintenant éteindre et redémarrer votre téléphone, et appeler les secours.' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l7.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l8.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

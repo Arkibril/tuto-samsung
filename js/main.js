@@ -4,6 +4,7 @@ import { ScreenHost, W, H } from './screens.js';
 import { Tuto } from './tuto.js';
 import { applySettings } from './settings.js';
 import { STEPS, START } from './lessons/index.js';
+import { noteStep, resetProgress } from './progress.js';
 
 const stage = document.getElementById('stage');
 
@@ -29,7 +30,9 @@ const tuto = new Tuto({
   toast: document.getElementById('toast'),
   host,
   steps: STEPS,
+  onStep: noteStep,
 });
+if (new URLSearchParams(location.search).has('reset')) resetProgress(); // ?reset : parcours remis à zéro (démo)
 window.tuto = tuto; // pratique pour tester : tuto.go('l5.intro')
 
 // Plein écran (cache les barres d'Android : nos barres les remplacent) + écran toujours allumé.

@@ -306,7 +306,7 @@ export default {
     p: { lesson: 4, text: 'Vous savez maintenant toucher, faire défiler, zoomer et glisser.' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l4.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l5.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

@@ -125,5 +125,5 @@ export default async function (T, check) {
   check('Fin · Recommencer → début de la leçon 4', T.id === 'l4.intro', T.id);
   await T.step('l4.fin');
   await T.tap(206, 813);
-  check('Fin · Leçon suivante → leçon 5', T.id === 'l5.intro', T.id);
+  check('Fin · Leçon suivante → carte du parcours', T.id === 'carte', T.id);
 }

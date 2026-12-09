@@ -11,6 +11,7 @@ import l8 from './l8.js';
 import l9 from './l9.js';
 import l10 from './l10.js';
 import l11 from './l11.js';
+import carte from './carte.js';
 
-export const STEPS = { ...onboarding, ...l2, ...l3, ...l4, ...l5, ...l6, ...l7, ...l8, ...l9, ...l10, ...l11 };
+export const STEPS = { ...onboarding, ...l2, ...l3, ...l4, ...l5, ...l6, ...l7, ...l8, ...l9, ...l10, ...l11, ...carte };
 export const START = 'o1';

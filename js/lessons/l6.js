@@ -209,7 +209,7 @@ export default {
     p: { lesson: 6, text: 'Vous savez maintenant lire vos notifications et utiliser les réglages rapides.' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l6.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l7.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

@@ -259,7 +259,7 @@ export default {
     p: { lesson: 10, text: 'Vous savez maintenant connecter votre téléphone au Wi-Fi.' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l10.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l11.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

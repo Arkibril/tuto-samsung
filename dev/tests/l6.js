@@ -100,5 +100,5 @@ export default async function (T, check) {
   check('fin : Recommencer → l6.intro', T.id === 'l6.intro', T.id);
   await T.step('l6.fin');
   await T.tap(206, 813);
-  check('fin : Leçon suivante → l7.intro', T.id === 'l7.intro', T.id);
+  check('fin : Leçon suivante → carte du parcours', T.id === 'carte', T.id);
 }

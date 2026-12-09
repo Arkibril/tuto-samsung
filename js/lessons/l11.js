@@ -152,7 +152,7 @@ export default {
     p: { lesson: 11, text: 'Vous savez maintenant passer en mode sombre, puis revenir en mode clair.', nextLabel: 'Terminer' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l11.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'o1', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

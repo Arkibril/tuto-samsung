@@ -267,7 +267,7 @@ export default {
     p: { lesson: 9, text: 'Vous savez maintenant aimer, modifier, envoyer et supprimer une photo.' },
     zones: [
       { r: [24, 701, 364, 64], g: 'tap', go: 'l9.intro', tr: 'DISSOLVE' },
-      { r: [24, 781, 364, 64], g: 'tap', go: 'l10.intro', tr: 'SLIDE_IN-LEFT' },
+      { r: [24, 781, 364, 64], g: 'tap', go: 'carte', tr: 'DISSOLVE' },
     ],
     hint: 'app',
   },

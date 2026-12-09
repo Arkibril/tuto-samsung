@@ -538,6 +538,14 @@ export class Tuto {
       this.busy = false;
       return;
     }
+    if (z.act === 'level') {
+      const d = z.node.dataset;
+      if (!d.locked) return this.go(d.start, 'DISSOLVE');
+      z.node.classList.remove('cr-shake');
+      void z.node.offsetWidth; // relance l'animation
+      z.node.classList.add('cr-shake');
+      return this.toast(`La leçon ${d.level} est encore <b>fermée</b>. Terminez d’abord la leçon ${d.prev} : « ${d.prevTitle} ».`);
+    }
     if (z.soon) return this.toast(HINTS.soon);
     const el = this.partOf(z);
     if (el && isSwipe(z) && z.drag && !['screen', 'next', 'push'].includes(z.drag)) {
