@@ -178,7 +178,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 380px;
   background: var(--white);
   border-radius: 20px;
-  padding: 16px 18px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -193,12 +193,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--orange-dark);
 }
 .bubble-text {
-  font-size: calc(20px * var(--tuto-scale));
-  line-height: calc(32px * var(--tuto-scale));
+  font-size: calc(20px * var(--tuto-scale)); /* Corps 20/28 (page Design System) */
+  line-height: calc(28px * var(--tuto-scale));
 }
 .bubble-why {
   background: var(--cream);
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 8px 12px;
   display: flex;
   flex-direction: column;
@@ -207,10 +207,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   line-height: calc(24px * var(--tuto-scale));
 }
 .bubble-why b { color: var(--orange-dark); font-weight: 700; }
-.bubble-btns { display: flex; gap: 12px; padding-top: 2px; }
+.bubble-btns { display: flex; gap: 16px; } /* ≥ 16 px entre deux cibles */
 .tbtn {
   position: relative;
-  height: 53px;
+  height: 56px; /* cible recommandée */
   border-radius: 28px;
   border: 2.5px solid var(--orange-dark);
   padding: 10px 20px;
@@ -249,7 +249,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 2.5px solid var(--orange-dark);
   border-radius: 20px;
   padding: 12px 16px;
-  font: 400 calc(18px * var(--tuto-scale)) / calc(26px * var(--tuto-scale)) var(--font-tuto);
+  font: 400 calc(20px * var(--tuto-scale)) / calc(28px * var(--tuto-scale)) var(--font-tuto);
   color: var(--ink);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
   opacity: 0;

@@ -5,16 +5,16 @@
 .cr-head { position: absolute; left: 24px; top: 52px; width: 300px; }
 .cr-title {
   margin: 0;
-  font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  font: 400 36px/44px "C2P PubliFluor Droite Ouverte", var(--font-tuto); /* Titre 3 */
   word-spacing: -4px;
-  letter-spacing: -0.64px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: #a6492f;
 }
 .cr-prog { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
 .cr-bar { width: 120px; height: 12px; border-radius: 6px; background: #fec7b8; overflow: hidden; }
 .cr-bar i { display: block; height: 100%; border-radius: 6px; background: #a6492f; }
-.cr-prog span { font: 700 18px/24px var(--font-tuto); color: #190803; white-space: nowrap; }
+.cr-prog span { font: 700 20px/28px var(--font-tuto); color: #190803; white-space: nowrap; }
 
 /* Une leçon : plateforme ronde numérotée + panneau avec son nom (zone de toucher : tout le bloc) */
 .cr-lvl { position: absolute; width: 176px; height: 106px; }
@@ -24,7 +24,7 @@
 .cr-side { fill: #a69c95; }
 .cr-top { fill: #c9c2bb; }
 .cr-inner { fill: #d9d2cc; }
-.cr-num { font: 400 30px/1 "C2P PubliFluor Droite Ouverte", var(--font-tuto); fill: #5a4f4a; text-anchor: middle; dominant-baseline: central; }
+.cr-num { font: 400 28px/1 "C2P PubliFluor Droite Ouverte", var(--font-tuto); fill: #5a4f4a; text-anchor: middle; dominant-baseline: central; }
 
 .cr-done .cr-side { fill: #4f1e10; }
 .cr-done .cr-top { fill: #a6492f; }
@@ -45,11 +45,11 @@
   width: 168px;
   box-sizing: border-box;
   margin: 0;
-  padding: 5px 10px 6px;
-  border-radius: 12px;
+  padding: 4px 8px; /* grille 4 px : « toucher, glisser… » tient sur une ligne */
+  border-radius: 8px;
   background: #fff;
   box-shadow: 0 2px 0 #c9c2bb;
-  font: 700 16px/19px var(--font-tuto);
+  font: 700 16px/24px var(--font-tuto); /* Libellé */
   color: #190803;
   text-align: center;
 }
@@ -60,13 +60,13 @@
 .cr-here {
   position: absolute;
   left: 50%;
-  top: -30px;
+  top: -22px; /* ne cache pas l'étiquette de la leçon du dessus */
   translate: -50% 0;
   padding: 3px 12px 4px;
-  border-radius: 14px;
+  border-radius: 999px;
   background: #a6492f; /* Dark Orange : texte blanc lisible (5,34) */
   color: #fff;
-  font: 700 16px/20px var(--font-tuto);
+  font: 700 16px/24px var(--font-tuto);
   white-space: nowrap;
   box-shadow: 0 2px 0 #4f1e10;
   animation: cr-bob 1.2s ease-in-out infinite alternate;

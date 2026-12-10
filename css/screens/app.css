@@ -48,7 +48,7 @@
   width: 93px;
   height: 48px;
   padding: 8px 12px;
-  font: 700 20px/32px var(--font-tuto);
+  font: 700 20px/28px var(--font-tuto);
   color: #5a4f4a;
   text-decoration: underline;
   text-decoration-thickness: from-font;
@@ -79,15 +79,15 @@
 .scr-onboarding .ob-c4 { gap: 24px; }
 .scr-onboarding .ob-head { display: flex; flex-direction: column; gap: 8px; }
 .scr-onboarding .ob-title {
-  font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  font: 400 36px/44px "C2P PubliFluor Droite Ouverte", var(--font-tuto); /* Titre 3 */
   word-spacing: -4px; /* demandé : mots plus serrés que Figma (espace de 12 px → 8 px) */
-  letter-spacing: -0.64px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: #190803;
 }
-.scr-onboarding .ob-body { font: 400 20px/32px var(--font-tuto); color: #190803; }
+.scr-onboarding .ob-body { font: 400 20px/28px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-body.ob-strong { font-weight: 700; color: #5a4f4a; }
-.scr-onboarding .ob-illus { width: 364px; height: 280px; border-radius: 24px; flex-shrink: 0; }
+.scr-onboarding .ob-illus { width: 364px; height: 280px; border-radius: 20px; flex-shrink: 0; }
 
 /* Cartes (étapes 2 et 4) */
 .scr-onboarding .ob-card {
@@ -100,7 +100,7 @@
 }
 .scr-onboarding .ob-card-txt { flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; }
 .scr-onboarding .ob-card-title { font: 700 20px/28px var(--font-tuto); color: #190803; }
-.scr-onboarding .ob-card-body { font: 400 20px/32px var(--font-tuto); color: #5a4f4a; }
+.scr-onboarding .ob-card-body { font: 400 20px/28px var(--font-tuto); color: #5a4f4a; }
 .scr-onboarding .ob-atout { gap: 12px; padding: 10px 16px 10px 10px; }
 .scr-onboarding .ob-atout .ob-card-txt { gap: 2px; }
 .scr-onboarding .ob-atout-img { width: 56px; height: 56px; flex-shrink: 0; }
@@ -111,7 +111,7 @@
   width: 88px;
   height: 88px;
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff1ed;
   overflow: hidden;
 }
@@ -147,7 +147,7 @@
   font: 700 15px/1 "Roboto", var(--font-ui);
   color: #fff;
 }
-.scr-onboarding .ob-lesson { flex: 1 0 0; min-width: 0; font: 400 20px/32px var(--font-tuto); color: #190803; }
+.scr-onboarding .ob-lesson { flex: 1 0 0; min-width: 0; font: 400 20px/28px var(--font-tuto); color: #190803; }
 
 /* Étape 5 : taille du texte + lecture à voix haute */
 .scr-onboarding .ob-label { font: 700 20px/28px var(--font-tuto); color: #190803; }
@@ -159,7 +159,7 @@
   width: 364px;
   height: 64px;
   padding: 0 20px;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
   box-shadow: 0 2px 12px rgba(166, 77, 46, 0.12);
   color: #190803;
@@ -169,18 +169,18 @@
 .scr-onboarding .ob-opt img { width: 28px; height: 28px; flex-shrink: 0; }
 .scr-onboarding .ob-opt span { white-space: nowrap; }
 .scr-onboarding .ob-opt-normal span { font: 400 16px/24px var(--font-tuto); }
-.scr-onboarding .ob-opt-grand span { font: 700 20px/32px var(--font-tuto); }
+.scr-onboarding .ob-opt-grand span { font: 700 20px/28px var(--font-tuto); }
 .scr-onboarding .ob-opt-tres-grand span { font: 700 24px/32px var(--font-tuto); }
 .scr-onboarding .ob-preview {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: 16px 20px;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #f8f5f2;
 }
 .scr-onboarding .ob-preview-cap { font: 400 16px/24px var(--font-tuto); color: #5a4f4a; }
-.scr-onboarding .ob-preview-txt { font: 700 20px/32px var(--font-tuto); color: #190803; }
+.scr-onboarding .ob-preview-txt { font: 700 20px/28px var(--font-tuto); color: #190803; }
 .scr-onboarding .ob-preview-normal .ob-preview-txt { font-size: 16px; line-height: 24px; }
 .scr-onboarding .ob-preview-tres-grand .ob-preview-txt { font-size: 24px; line-height: 32px; }
 
@@ -191,12 +191,12 @@
   width: 364px;
   height: 72px;
   padding: 0 16px 0 20px;
-  border-radius: 16px;
+  border-radius: 20px;
   background: #fff;
   color: #190803;
 }
 .scr-onboarding .ob-voice-ico { width: 21px; height: 20px; margin: 4.2px 3.5px 3.8px; flex-shrink: 0; }
-.scr-onboarding .ob-voice-txt { font: 700 20px/32px var(--font-tuto); white-space: nowrap; }
+.scr-onboarding .ob-voice-txt { font: 700 20px/28px var(--font-tuto); white-space: nowrap; }
 .scr-onboarding .ob-switch {
   display: flex;
   align-items: center;
@@ -230,7 +230,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 32px;
+  border-radius: 28px;
   background: #a6492f;
   color: #fff;
   font: 700 20px/28px var(--font-tuto);
@@ -265,17 +265,17 @@
   display: block;
   width: 364px;
   height: 280px;
-  border-radius: 24px;
+  border-radius: 20px;
   object-fit: cover;
 }
 .scr-fin .fin-title {
-  font: 400 32px/40px "C2P PubliFluor Droite Ouverte", var(--font-tuto);
+  font: 400 36px/44px "C2P PubliFluor Droite Ouverte", var(--font-tuto); /* Titre 3 */
   word-spacing: -4px; /* demandé : mots plus serrés que Figma (espace de 12 px → 8 px) */
-  letter-spacing: -0.64px;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
   color: #a6492f;
 }
-.scr-fin .fin-body { font: 400 20px/32px var(--font-tuto); color: #190803; }
+.scr-fin .fin-body { font: 400 20px/28px var(--font-tuto); color: #190803; }
 .scr-fin .fin-body.fin-strong { font-weight: 700; color: #5a4f4a; }
 .scr-fin .fin-btn {
   position: absolute;
@@ -285,7 +285,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 32px;
+  border-radius: 28px;
   font: 700 20px/28px var(--font-tuto);
   white-space: pre;
 }
