@@ -7,9 +7,25 @@ export default async function (T, check) {
   await T.step('o6');
   await T.tap(206, 813);
   check('« Commencer la leçon » → leçon 1', T.id === 'l2.v', T.id);
+  // 1re ouverture de la carte : visite guidée (5 bulles), puis la carte
+  localStorage.removeItem('c2p-tuto-carte-vue');
   await T.step('o2');
   await T.tap(353, 64);
-  check('« Passer » → carte du parcours', T.id === 'carte', T.id);
+  check('1re ouverture de la carte → visite guidée', T.id === 'carte.t1', T.id);
+  const btn = async (b) => { document.querySelector(`#tuto [data-btn="${b}"]`).click(); await T.sleep(40); await T.idle(); };
+  await T.tap(206, 400);
+  check('visite : toucher la carte ne fait rien, message « Suivant »', T.id === 'carte.t1' && T.toast().includes('Suivant'), T.toast());
+  await btn('next'); await btn('next');
+  check('visite : Suivant, Suivant → leçon à faire', T.id === 'carte.t3', T.id);
+  const hole = document.querySelector('#tuto .tuto-dim path').getAttribute('d');
+  check('visite : la lumière est sur la leçon 1', hole.includes('M20 692'), hole.slice(0, 60));
+  await btn('back');
+  check('visite : Retour', T.id === 'carte.t2', T.id);
+  await btn('next'); await btn('next'); await btn('next'); await btn('next');
+  check('visite : fin → la carte', T.id === 'carte', T.id);
+  await T.step('o2');
+  await T.tap(353, 64);
+  check('« Passer » → carte du parcours (visite déjà vue)', T.id === 'carte', T.id);
 
   await T.step('carte');
   check('parcours vierge : leçon 1 ouverte, leçon 2 fermée', state(1) === 'now' && state(2) === 'locked', `${state(1)} ${state(2)}`);

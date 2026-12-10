@@ -43,7 +43,19 @@ export function takeJust() {
   return j;
 }
 
+const SEEN = 'c2p-tuto-carte-vue';
+let mapSeen = false;
+
+/** Vrai la toute première fois que la carte s'ouvre (visite guidée), faux ensuite. */
+export function firstMap() {
+  try { mapSeen ||= !!localStorage.getItem(SEEN); localStorage.setItem(SEEN, '1'); } catch { /* navigation privée : mémoire seulement */ }
+  const first = !mapSeen;
+  mapSeen = true;
+  return first;
+}
+
 export function resetProgress() {
   just = null;
-  try { localStorage.removeItem(KEY); } catch { /* rien */ }
+  mapSeen = false;
+  try { localStorage.removeItem(KEY); localStorage.removeItem(SEEN); } catch { /* rien */ }
 }

@@ -4,7 +4,7 @@
 import { LESSONS } from '../progress.js';
 
 // Centre de chaque plateforme (412 × 917), de la leçon 1 (en bas) à la 10 (en haut), en zigzag.
-const POS = [[92, 770], [318, 704], [100, 638], [312, 572], [94, 506], [320, 440], [98, 374], [314, 308], [94, 242], [318, 176]];
+export const POS = [[92, 770], [318, 704], [100, 638], [312, 572], [94, 506], [320, 440], [98, 374], [314, 308], [94, 242], [318, 176]];
 const GOAL = [104, 150];
 
 /** Chemin en S entre deux points, qui part et arrive à l'horizontale. */

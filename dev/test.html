@@ -43,6 +43,7 @@
   <script type="module">
     // lire ?t= avant main.js (qui réécrit l'adresse)
     const name = new URLSearchParams(location.search).get('t');
+    localStorage.setItem('c2p-tuto-carte-vue', '1'); // visite guidée de la carte déjà vue (testée dans tests/carte.js)
     await import('./js/main.js');
     const out = document.getElementById('out');
     const L = document.getElementById('tuto');

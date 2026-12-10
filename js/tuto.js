@@ -89,6 +89,8 @@ export class Tuto {
 
   // ---------- Navigation entre étapes ----------
   async go(id, tr = 'DISSOLVE') {
+    const first = this.steps[id]?.first?.(); // ex. carte : visite guidée à la 1re ouverture
+    if (first) return this.go(first, tr);
     const step = this.steps[id];
     if (!step) {
       this.toast(HINTS.soon);
